@@ -104,7 +104,6 @@ final class Monster extends Entity
         F::MSTTYPEID,
         F::MSTSIZE,
         F::ALGNID,
-        F::EXTRA,
     ];
 
     /**
@@ -225,6 +224,11 @@ final class Monster extends Entity
     // -------------------------------------------------
     public function speed(int $speedTypeId): ?EntityMonsterSpeedType
     {
+        $this->getSpeedTypeEntities();
+        return $this->speedTypeEntities->find(fn($item) => $item->typeSpeedId === $speedTypeId) ?? null;
+    }
+    public function getSpeedTypeEntities(): Collection
+    {
         if ($this->speedTypeEntities === null) {
             $reader = new MonsterSpeedTypeReader(
                 new MonsterSpeedTypeRepository(
@@ -236,7 +240,7 @@ final class Monster extends Entity
             $criteria->monsterId     = $this->id;
             $this->speedTypeEntities = $reader->allMonsterSpeedTypes($criteria);
         }
-        return $this->speedTypeEntities->find(fn($item) => $item->typeSpeedId === $speedTypeId) ?? null;
+        return $this->speedTypeEntities;
     }
     public function setSpeedTypeEntities(Collection $speedTypeEntities): void
     {

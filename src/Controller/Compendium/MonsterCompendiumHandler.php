@@ -8,15 +8,13 @@ use src\Constant\Field as F;
 use src\Domain\Entity\MonsterSpeedType;
 use src\Domain\Monster\Monster;
 use src\Factory\ReaderFactory;
+use src\Factory\WriterFactory;
 use src\Page\PageForm;
 use src\Page\PageList;
 use src\Presenter\FormBuilder\MonsterFormBuilder;
 use src\Presenter\ListPresenter\MonsterListPresenter;
-use src\Presenter\Modal\MonsterFilterModalPresenter;
 use src\Presenter\ToastBuilder;
 use src\Renderer\TemplateRenderer;
-use src\Service\Reader\MonsterReader;
-use src\Service\Writer\MonsterWriter;
 use src\Utils\Session;
 
 class MonsterCompendiumHandler implements CompendiumHandlerInterface
@@ -25,14 +23,12 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
     private ?Collection $speedTypes = null;
 
     public function __construct(
-        private MonsterWriter $writer,
-        private MonsterReader $reader,
         private MonsterListPresenter $presenter,
         private PageList $page,
-        private MonsterFilterModalPresenter $modalPresenter,
         private ToastBuilder $toastBuilder,
         private TemplateRenderer $templateRenderer,
         private ReaderFactory $readerFactory,
+        private WriterFactory $writerFactory,
     ) {}
 
     public function render(): string
@@ -40,7 +36,7 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
         $action = Session::fromGet(C::ACTION);
         $slug   = (int) Session::fromGet(C::SLUG);
 
-        $monster = $this->reader->monsterById($slug);
+        $monster = $this->readerFactory->monster()->monsterById($slug);
 
         if (Session::isPostSubmitted()) {
             return $this->handleSubmit($action, $monster);
@@ -79,6 +75,9 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
                 // Champ standard
                 $monster->$field    = $value;
                 $hasChanged = true;
+            } else {
+                // Soit le champ n'a pas changé, soit il n'a pas été saisi (err)
+                // Quoi qu'il en soit, on l'ignore.
             }
         }
 
@@ -110,15 +109,19 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
         $newMonsterTypeSpeeds = new Collection();
         foreach ($speedTypes as $speedType) {
             $monsterSpeedType = $monster->speed($speedType->id);
-            if ((
+            if ($speed[$speedType->frTag] === null && $monsterSpeedType !== null) {
                 // Si elle existait et n'existe plus
-                $speed[$speedType->frTag] === null && $monsterSpeedType !== null ||
+                $hasChanged = true;
+                $speedChanged = true;
+            } elseif ($speed[$speedType->frTag] !== null && $monsterSpeedType === null) {
                 // Si elle n'existait pas et existe maintenant
-                $speed[$speedType->frTag] !== null && $monsterSpeedType === null ||
-                // Si elle existait mais a évolué
+                $hasChanged = true;
+                $speedChanged = true;
+            } elseif ((
                 $value[$speedType->frTag] != $monsterSpeedType->value ||
                 $comp[$speedType->frTag] != $monsterSpeedType->extra
             )) {
+                // Si elle existait mais a évolué
                 $hasChanged = true;
                 $speedChanged = true;
             }
@@ -188,7 +191,16 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
             return $this->renderEdit($monster);
         }
 
-        $this->writer->updatePartial($monster, Monster::EDITABLE_FIELDS);
+
+        $this->writerFactory
+            ->monster()
+            ->updatePartial($monster, Monster::EDITABLE_FIELDS);
+        $this->writerFactory
+            ->monsterSpeedType()
+            ->replaceMonsterSpeedTypes(
+                $monster->id,
+                $monster->getSpeedTypeEntities()
+            );
         $this->toastContent .= $this->toastBuilder->success("Le monstre a été correctement mis à jour.");
         return $this->renderEdit($monster);
     }
@@ -205,7 +217,7 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
 
     protected function renderList(): string
     {
-        $monsters       = $this->reader->allMonsters();
+        $monsters       = $this->readerFactory->monster()->allMonsters();
         $presentContent = $this->presenter->present($monsters);
         return $this->page->renderAdmin('', $presentContent, $this->toastContent);
     }

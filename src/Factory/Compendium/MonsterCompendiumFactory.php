@@ -25,18 +25,16 @@ class MonsterCompendiumFactory extends AbstractCompendiumFactory
     public function create(): MonsterCompendiumHandler
     {
         return new MonsterCompendiumHandler(
-            $this->writerFactory->monster(),
-            $this->readerFactory->monster(),
             new MonsterListPresenter(
                 new MonsterFormatter(
                     $this->readerFactory
                 ),
             ),
             $this->page(new MonsterTableBuilder()),
-            new MonsterFilterModalPresenter($this->renderer),
             new ToastBuilder($this->renderer),
             $this->renderer,
-            $this->readerFactory
+            $this->readerFactory,
+            $this->writerFactory
         );
     }
 }

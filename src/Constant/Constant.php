@@ -99,6 +99,7 @@ class Constant
     public const MONSTER_ABILITY        = 'monsterAbility';
     public const MONSTER_CONDITION      = 'monsterCondition';
     public const MONSTER_LANGUAGE       = 'monsterLanguage';
+    public const MONSTER_SPEED_TYPE     = 'monsterSpeedType';
     public const MONSTER_SUB_TYPE       = 'monsterSubType';
     public const MONSTER_TYPE           = 'monsterType';
     public const MONSTER_VISION_TYPE    = 'monsterVisionType';

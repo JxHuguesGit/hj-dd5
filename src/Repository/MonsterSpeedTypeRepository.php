@@ -16,7 +16,7 @@ class MonsterSpeedTypeRepository extends Repository implements MonsterSpeedTypeR
     }
 
     /**
-     * @return Collection<MonsterSpeed>
+     * @return Collection<MonsterSpeedType>
      */
     public function findAllWithCriteria(MonsterSpeedTypeCriteria $criteria): Collection
     {

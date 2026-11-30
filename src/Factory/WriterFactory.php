@@ -26,6 +26,7 @@ final class WriterFactory
         C::INITTRACKER            => [C::WRITER => 'InitiativeTrackerWriter',     C::REPO => C::INITTRACKER],
 
         C::MONSTER                => [C::WRITER => 'MonsterWriter',               C::REPO => C::MONSTER],
+        C::MONSTER_SPEED_TYPE     => [C::WRITER => 'MonsterSpeedTypeWriter',      C::REPO => C::MONSTER_SPEED_TYPE],
     ];
 
     public function __construct(
