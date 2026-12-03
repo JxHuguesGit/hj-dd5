@@ -122,7 +122,10 @@ final class Template
     public const MAIN_TOAST          = self::MODAL_PATH . 'toast.tpl';
     public const SPELL_FILTER_MODAL  = self::MODAL_PATH . 'spellFilter.tpl';
     public const MONSTER_FILTER_MODAL = self::MODAL_PATH . 'monsterFilter.tpl';
-    public const MODAL_MONSTER        = self::MODAL_PATH . 'modalMonster.tpl';
+    public const MODAL_MONSTER        = self::MODAL_PATH . 'modalMonster/modalMonster.tpl';
+    public const MODAL_MONSTER_OVERVIEW = self::MODAL_PATH . 'modalMonster/monsterOverview.tpl';
+    public const MODAL_MONSTER_SCORES   = self::MODAL_PATH . 'modalMonster/modalScores.tpl';
+    public const MODAL_MONSTER_ABILITY = self::MODAL_PATH . 'modalMonster/modalAbility.tpl';
 
     public const MAP_PAGE_PJ          = self::PUBLIC_PATH . 'map-pj.tpl';
     public const MAP_PAGE_MJ          = self::PUBLIC_PATH . 'map-mj.tpl';

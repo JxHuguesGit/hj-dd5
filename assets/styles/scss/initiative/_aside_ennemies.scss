@@ -392,6 +392,44 @@
 
                 }
 
+                > .panel-show-monster {
+                    .monster-section {
+                        a {
+                            display: inline;
+                            color: #93c5fd;
+                            text-decoration: underline dotted;
+                            cursor: pointer;
+                            background: transparent;
+                            border: none;
+                            padding: 0;
+                            font-size: inherit;
+                            line-height: inherit;
+                            font-style: italic;
+                            
+                            &:hover {
+                                color: #bfdbfe;
+                            }
+                        }
+                    }
+                    .dice-btn {
+                        display: inline;
+                        font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+                        color: #fcd34d;
+                        text-decoration: underline dotted;
+                        cursor: pointer;
+                        background: transparent;
+                        border: none;
+                        padding: 0;
+                        font-size: inherit;
+                        line-height: inherit;
+                        font-weight: 700;
+
+                        &:hover {
+                            color: #fbbf24;
+                        }
+                    }
+
+                }
             }
         }
 

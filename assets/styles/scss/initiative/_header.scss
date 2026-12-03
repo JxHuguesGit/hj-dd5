@@ -211,4 +211,82 @@
             color: $color-menu-link-hover;
         }
     }
+
+
+    .menu-group {
+        .menu-parent {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+
+            i {
+                transition: transform 0.15s ease;
+            }
+
+            &[aria-expanded="true"] i {
+                transform: rotate(90deg);
+            }
+        }
+
+        .menu-children {
+            display: none;
+        }
+    }
+
+    button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        box-sizing: border-box;
+        width: 206px;
+        margin: 0;
+        padding: 10px 16px;
+
+        appearance: none;
+        border: none;
+        border-radius: 0;
+
+        color: rgb(148, 155, 171);
+        background-color: transparent;
+
+        font-family: ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 15px;
+        text-align: left;
+        text-transform: uppercase;
+
+        position: relative;
+
+        transition:
+            color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &[data-rank="child"] {
+            padding-left: 42px;
+            text-transform: none;
+            font-size: 12px;
+            font-weight: 400;
+
+            &:hover {
+                background-color: oklch(0.373 0.034 259.733);
+            }
+
+            i {
+                left: 20px;
+                font-weight: 700;
+            }
+        }
+
+        &:hover {
+            color: #b4bdd4;
+        }
+
+        i {
+            position: absolute;
+            right: 20px;
+        }
+    }
+
 }

@@ -109,6 +109,82 @@ export function initMainContent() {
         );
     }
 
+    function rollDice($button, event) {
+        event.preventDefault();
+
+        const formula = String($button.attr('data-dice')).trim();
+        const match = formula.match(/^(\d+)d(\d+)([+-]\d+)?$/i);
+
+        if (!match) {
+            console.error('Formule de dés invalide :', formula);
+            return;
+        }
+
+        const diceCount = parseInt(match[1], 10);
+        const diceSides = parseInt(match[2], 10);
+        const modifier = match[3] ? parseInt(match[3], 10) : 0;
+
+        if (
+            diceCount < 1 ||
+            diceCount > 100 ||
+            diceSides < 2 ||
+            diceSides > 10000
+        ) {
+            console.error('Formule de dés hors limites :', formula);
+            return;
+        }
+
+        const results = [];
+
+        for (let i = 0; i < diceCount; i++) {
+            results.push(Math.floor(Math.random() * diceSides) + 1);
+        }
+
+        const minResult = Math.min(...results);
+        const maxResult = Math.max(...results);
+
+        const diceTotal = results.reduce((sum, value) => sum + value, 0);
+        const total = diceTotal + modifier;
+
+        const $result = $('<div class="dice-result-line"></div>');
+
+        results.forEach(function (value, index) {
+            const $die = $('<span class="dice-value"></span>').text(value);
+
+            if (value === minResult) {
+                $die.addClass('min');
+            }
+
+            if (value === maxResult) {
+                $die.addClass('max');
+            }
+
+            $result.append($die);
+
+            if (index < results.length - 1) {
+                $result.append(document.createTextNode(' + '));
+            }
+        });
+
+        if (modifier !== 0) {
+            $result.append(document.createTextNode(
+                modifier > 0 ? ` + ${modifier}` : ` - ${Math.abs(modifier)}`
+            ));
+        }
+
+        $result.append(document.createTextNode(` = ${total}`));
+
+        const $toast = $('.toast-container .toast').first();
+
+        $toast.find('.toast-header strong').text(`Lancer : ${formula}`);
+        $toast.find('.toast-body').empty().append($result);
+
+        bootstrap.Toast.getOrCreateInstance($toast.get(0), {
+            autohide: true,
+            delay: 6000
+        }).show();        
+    }
+
     $(document)
         .on('click', '.combatant .reaction', function () {
         // Toggle reaction
@@ -283,8 +359,23 @@ export function initMainContent() {
         })
         .on('click', '#condition-no-limit', function () {
             addCondition(null);
-        });
+        })
+        .on('click', '.dice-btn[data-dice]', function (event) {
+            rollDice($(this), event);
+        })
+        .on('click', '.menu-parent', function () {
+            const $button = $(this);
+            const $group = $button.closest('.menu-group');
+            const $children = $group.find('.menu-children').first();
 
+            const isExpanded = $button.attr('aria-expanded') === 'true';
+
+            $button.attr('aria-expanded', !isExpanded);
+            $children.stop(true, true).slideToggle(150);
+        })
+    ;
+
+        
     $(document).on('input', '#condition-rounds-input', function () {
         const rounds = Number.parseInt($(this).val(), 10) || 1;
 

@@ -17,6 +17,7 @@
         use src\Factory\RepositoryFactory;
         use src\Factory\ServiceFactory;
         use src\Factory\WriterFactory;
+        use src\Presenter\ToastBuilder;
         use src\Query\QueryBuilder;
         use src\Query\QueryExecutor;
         use src\Renderer\TemplateRenderer;
@@ -46,6 +47,7 @@
                 $writerFactory     = new WriterFactory($repositoryFactory);
                 $templateRenderer  = new TemplateRenderer();
                 $serviceFactory    = new ServiceFactory($readerFactory, $writerFactory, $templateRenderer);
+                $toastBuilder      = new ToastBuilder($templateRenderer);
 
                 $adminPage = new AdminPage(
                     $arrUri,
@@ -63,7 +65,8 @@
                         new PresenterFactory(
                             $templateRenderer,
                             $readerFactory,
-                            $serviceFactory
+                            $serviceFactory,
+                            $toastBuilder
                         )
                     ),
                 );

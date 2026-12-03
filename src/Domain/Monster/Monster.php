@@ -104,6 +104,12 @@ final class Monster extends Entity
         F::MSTTYPEID,
         F::MSTSIZE,
         F::ALGNID,
+        F::STRSCORE,
+        F::DEXSCORE,
+        F::CONSCORE,
+        F::INTSCORE,
+        F::WISSCORE,
+        F::CHASCORE,
     ];
 
     /**
@@ -139,6 +145,7 @@ final class Monster extends Entity
     private ?Collection $reactions         = null;
     private ?Collection $legendaryActions  = null;
     private ?Collection $skills            = null;
+    private ?Collection $langages          = null;
     private ?Collection $conditions        = null;
     private ?Collection $resistances       = null;
 
@@ -311,6 +318,17 @@ final class Monster extends Entity
             $this->skills = $this->services->getSkills();
         }
         return $this->skills;
+    }
+
+    public function languages(): Collection
+    {
+        if ($this->langages === null) {
+            if ($this->services === null) {
+                $this->services = new MonsterAbilitiesService($this->id);
+            }
+            $this->langages = $this->services->getLanguages();
+        }
+        return $this->langages;
     }
 
     public function conditions(): Collection

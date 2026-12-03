@@ -7,6 +7,7 @@ use src\Presenter\Admin\InitiativeAdminPresenter;
 use src\Presenter\Admin\MapAdminPresenter;
 use src\Presenter\Admin\MapTokenAdminPresenter;
 use src\Presenter\Admin\TokenAdminPresenter;
+use src\Presenter\ToastBuilder;
 use src\Renderer\TemplateRenderer;
 
 final class PresenterFactory
@@ -15,6 +16,7 @@ final class PresenterFactory
         private TemplateRenderer $renderer,
         private ReaderFactory $readerFactory,
         private ServiceFactory $serviceFactory,
+        private ToastBuilder $toastBuilder
     ) {}
 
     public function renderer(): TemplateRenderer
@@ -48,7 +50,8 @@ final class PresenterFactory
         return new InitiativeAdminPresenter(
             $this->readerFactory,
             $this->serviceFactory,
-            $this->renderer
+            $this->renderer,
+            $this->toastBuilder
         );
     }
 

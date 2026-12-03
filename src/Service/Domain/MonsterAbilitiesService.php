@@ -8,10 +8,12 @@ use src\Query\QueryBuilder;
 use src\Query\QueryExecutor;
 use src\Repository\MonsterAbilityRepository;
 use src\Repository\MonsterConditionRepository;
+use src\Repository\MonsterLanguageRepository;
 use src\Repository\MonsterResistanceRepository;
 use src\Repository\MonsterSkillRepository;
 use src\Service\Reader\MonsterAbilityReader;
 use src\Service\Reader\MonsterConditionReader;
+use src\Service\Reader\MonsterLanguageReader;
 use src\Service\Reader\MonsterResistanceReader;
 use src\Service\Reader\MonsterSkillReader;
 
@@ -72,6 +74,17 @@ class MonsterAbilitiesService
             )
         );
         return $reader->monsterSkillsByMonster($this->monsterId);
+    }
+
+    public function getLanguages(): Collection
+    {
+        $reader = new MonsterLanguageReader(
+            new MonsterLanguageRepository(
+                new QueryBuilder(),
+                new QueryExecutor()
+            )
+        );
+        return $reader->monsterLanguagesByMonsterId($this->monsterId);
     }
 
     public function getConditions(): Collection

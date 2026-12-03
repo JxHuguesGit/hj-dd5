@@ -1332,5 +1332,369 @@
                 }
             }
         }
+
+        .panel-show-rolls {
+
+            .panel {
+                box-sizing: border-box;
+                width: 100%;
+                max-width: 484px;
+                margin: 0;
+                padding: 0;
+
+                background: $color-roll-bg;
+                border: 1px solid $color-roll-border;
+                border-radius: 12px;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+
+                color: $color-roll-text;
+                font-family: $font-body;
+                line-height: 24px;
+
+                * {
+                    box-sizing: border-box;
+                }
+
+                // En-tête
+                .panel-header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 16px 20px;
+
+                    border-bottom: 1px solid $color-roll-border;
+
+                    h3 {
+                        margin: 0;
+
+                        color: $color-header-title;
+                        font-size: 16px;
+                        font-weight: 900;
+                        letter-spacing: .4px;
+                        line-height: 24px;
+                    }
+
+                    button {
+                        appearance: none;
+                        margin: 0;
+                        padding: 0;
+                        border: 0;
+
+                        background: transparent;
+                        color: $color-roll-text-muted;
+
+                        font-family: inherit;
+                        font-size: 16px;
+                        font-weight: 400;
+                        line-height: 24px;
+
+                        cursor: pointer;
+
+                        &:hover {
+                            color: $color-roll-text;
+                        }
+
+                        &:focus-visible {
+                            outline: 1px solid currentColor;
+                            outline-offset: 2px;
+                        }
+                    }
+                }
+
+                // Corps du panneau
+                .panel-body {
+
+                    .title-section {
+                        margin-bottom: 8px;
+
+                        color: $color-roll-text-muted;
+                        font-size: 12px;
+                        font-weight: 600;
+                        letter-spacing: 1.2px;
+                        line-height: 16px;
+                        text-transform: uppercase;
+                    }
+
+                    // Sélection des dés
+                    .dice-list {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 6px;
+                        margin-bottom: 16px;
+
+                        button.de {
+                            appearance: none;
+                            padding: 6px 12px;
+                            border: 0;
+                            border-radius: 4px;
+
+                            background: $color-roll-bg-control;
+                            color: $color-roll-text-soft;
+
+                            font-family: inherit;
+                            font-size: 14px;
+                            font-weight: 700;
+                            line-height: 20px;
+
+                            cursor: pointer;
+
+                            &:hover {
+                                background: $color-roll-bg-hover;
+                                color: $color-roll-text;
+                            }
+
+                            &:focus-visible {
+                                outline: 1px solid $color-roll-text-soft;
+                                outline-offset: 2px;
+                            }
+
+                            &:active {
+                                background: $color-roll-accent;
+                            }
+                        }
+                    }
+
+                    // Quantité et modificateur
+                    .qte-mod-block {
+                        display: flex;
+                        gap: 16px;
+                        margin-bottom: 16px;
+
+                        .block-quantity,
+                        .block-modifier {
+                            flex: 1 1 0%;
+                            min-width: 0;
+                        }
+
+                        .qte-mod-content {
+                            display: flex;
+                            align-items: center;
+                            gap: 4px;
+
+                            button {
+                                appearance: none;
+                                width: 28px;
+                                height: 28px;
+                                padding: 0;
+                                border: 0;
+                                border-radius: 4px;
+
+                                background: $color-roll-bg-control;
+                                color: $color-roll-text-soft;
+
+                                font-family: inherit;
+                                font-size: 16px;
+                                font-weight: 400;
+                                line-height: 24px;
+
+                                cursor: pointer;
+
+                                &:hover {
+                                    background: $color-roll-bg-hover;
+                                    color: $color-roll-text;
+                                }
+
+                                &:focus-visible {
+                                    outline: 1px solid $color-roll-text-soft;
+                                    outline-offset: 2px;
+                                }
+                            }
+
+                            input {
+                                appearance: textfield;
+                                width: 56px;
+                                padding: 4px 0;
+                                border: 1px solid $color-roll-border;
+                                border-radius: 4px;
+
+                                background: $color-roll-bg-control;
+                                color: $color-roll-text-input;
+
+                                font-family: inherit;
+                                font-size: 14px;
+                                font-weight: 700;
+                                line-height: 20px;
+                                text-align: center;
+
+                                &:focus {
+                                    border-color: #596783;
+                                    outline: none;
+                                }
+                            }
+                        }
+                    }
+
+                    // Saisie libre
+                    .saisie-inline {
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        margin-bottom: 16px;
+
+                        span,
+                        input {
+                            flex: 1 1 0%;
+                            min-width: 0;
+                            padding: 6px 12px;
+                            border: 1px solid $color-roll-border;
+                            border-radius: 4px;
+
+                            background: oklab(0.247606 -0.00155149 -0.0436165 / 0.6);
+                            color: $color-header-session-name;
+
+                            font-family: monospace;
+                            font-size: 14px;
+                            line-height: 20px;
+                        }
+
+                        button {
+                            appearance: button;
+                            padding: 6px 20px;
+                            border: 0;
+                            border-radius: 4px;
+
+                            background: $color-roll-accent;
+                            color: #fff;
+
+                            font-family: inherit;
+                            font-size: 14px;
+                            font-weight: 900;
+                            line-height: 20px;
+
+                            cursor: pointer;
+                            transition: all .15s cubic-bezier(.4, 0, .2, 1);
+
+                            &:hover {
+                                background: $color-roll-accent-hover;
+                            }
+                        }
+                    }
+
+                    // Résultat du lancer
+                    .interface-resultat {
+                        margin-bottom: 16px;
+                        padding: 16px;
+                        border: 1px solid $color-roll-border;
+                        border-radius: 8px;
+
+                        background: oklab(0.247606 -0.00155149 -0.0436165 / 0.6);
+                        color: $color-roll-text;
+                        line-height: 24px;
+
+                        .dice-result {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 8px;
+                            margin-bottom: 12px;
+
+                            .de {
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                width: 44px;
+                                height: 44px;
+                                border: 2px solid $color-roll-border-strong;
+                                border-radius: 8px;
+
+                                background: $color-roll-bg-control;
+                                color: #fff;
+
+                                font-size: 18px;
+                                font-weight: 900;
+                                line-height: 28px;
+
+                                &.de-min {
+                                    border-color: $color-roll-accent-red;
+                                    background: oklab(0.396 0.127027 0.0611969 / 0.4);
+                                    color: $color-roll-accent-red-text;
+                                }
+
+                                &.de-max {
+                                    border-color: $color-header-title;
+                                    background: oklab(0.414 0.0779366 0.0804356 / 0.4);
+                                    color: $color-header-session-name;
+                                }
+                            }
+                        }
+
+                        .label {
+                            color: #fff;
+                            font-size: 24px;
+                            font-weight: 900;
+                            line-height: 32px;
+
+                            span {
+                                color: $color-header-session-name;
+                            }
+                        }
+
+                        button {
+                            width: 100%;
+                            margin-top: 12px;
+                            padding: 6px 0;
+                            border: 0;
+                            border-radius: 4px;
+
+                            background: oklch(0.555 0.163 48.998);
+                            color: #fff;
+
+                            font-family: inherit;
+                            font-size: 14px;
+                            font-weight: 700;
+                            line-height: 20px;
+
+                            cursor: pointer;
+                            transition: all .15s cubic-bezier(.4, 0, .2, 1);
+
+                            &:hover {
+                                background: $color-button-primary;
+                            }
+                        }
+                    }
+
+                    // Historique des lancers
+                    .historic-list {
+
+                        .historic-item {
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            padding: 6px 12px;
+                            border-radius: 4px;
+
+                            background: oklab(0.247606 -0.00155149 -0.0436165 / 0.6);
+                            color: $color-roll-text;
+
+                            font-size: 12px;
+                            line-height: 16px;
+
+                            &:nth-child(n + 2) {
+                                opacity: .6;
+                            }
+
+                            .label {
+                                color: #8f9bb8;
+                                font-family: monospace;
+                                font-size: 12px;
+                                line-height: 16px;
+                            }
+
+                            .resultat {
+                                color: $color-roll-text-muted;
+                                font-size: 12px;
+                                line-height: 16px;
+                            }
+
+                            .total {
+                                color: $color-header-session-name;
+                                font-size: 12px;
+                                font-weight: 900;
+                                line-height: 16px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }

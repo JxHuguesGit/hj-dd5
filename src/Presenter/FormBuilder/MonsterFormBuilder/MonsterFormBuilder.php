@@ -1,11 +1,14 @@
 <?php
 
-namespace src\Presenter\FormBuilder;
+namespace src\Presenter\FormBuilder\MonsterFormBuilder;
 
 use src\Constant\Bootstrap as B;
 use src\Constant\Constant as C;
 use src\Domain\Monster\Monster;
 use src\Factory\ReaderFactory;
+use src\Presenter\FormBuilder\AbstractFormBuilder;
+use src\Presenter\FormBuilder\FieldsetField;
+use src\Presenter\FormBuilder\FormBuilderInterface;
 use src\Renderer\TemplateRenderer;
 use src\Utils\Form;
 use src\Utils\UrlGenerator;
@@ -16,6 +19,7 @@ class MonsterFormBuilder extends AbstractFormBuilder implements FormBuilderInter
         MonsterIdentityFormBuilder::class => 'Identité',
         MonsterCombatFormBuilder::class => 'Combat',
         MonsterClassificationFormBuilder::class => 'Classification',
+        MonsterCharacteristicsFormBuilder::class => 'Caractéristiques',
     ];
 
     public function __construct(

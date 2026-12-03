@@ -9,9 +9,11 @@ use src\Factory\ReaderFactory;
 use src\Factory\RepositoryFactory;
 use src\Factory\ServiceFactory;
 use src\Factory\WriterFactory as WF;
+use src\Presenter\ToastBuilder;
 use src\Query\QueryBuilder;
 use src\Query\QueryExecutor;
 use src\Renderer\TemplateRenderer;
+use src\Service\Formatter\ShortcodeFormatter;
 use src\Utils\Session;
 
 if (strpos(PLUGIN_PATH, 'wamp64') !== false) {
@@ -81,7 +83,9 @@ class Ajax
         $writer        = new WF($repository);
         $renderer      = new TemplateRenderer();
         $service       = new ServiceFactory($reader, $writer, $renderer);
-        $presenter     = new PresenterFactory($renderer, $reader, $service);
+        $toastBuilder  = new ToastBuilder($renderer);
+        $presenter     = new PresenterFactory($renderer, $reader, $service, $toastBuilder);
+        $shortCodeFormatter = new ShortcodeFormatter($service->wordPress());
 
         return new AjaxRouter(
             new AjaxActionFactory(
@@ -89,7 +93,9 @@ class Ajax
                 $service,
                 $writer,
                 $renderer,
-                $presenter
+                $presenter,
+                $shortCodeFormatter,
+                $toastBuilder,
             )
         );
     }

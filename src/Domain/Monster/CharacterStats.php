@@ -22,6 +22,11 @@ final class CharacterStats
         };
     }
 
+    public function getExtra(string $carac): ?int
+    {
+        return $this->monster->getExtra($carac);
+    }
+
     public function getStrength(): int
     {
         return $this->monster->getField(F::STRSCORE);
@@ -100,4 +105,36 @@ final class CharacterStats
     {
         return $this->getModifier($this->getCharisma());
     }
+
+    public function getStrengthJS(): int
+    {
+        return $this->getStrengthModifier() + ($this->getExtra('jsstr') !== null ? $this->getExtra('jsstr') : 0);
+    }
+
+    public function getDexterityJS(): int
+    {
+        return $this->getDexterityModifier() + ($this->getExtra('jsdex') !== null ? $this->getExtra('jsdex') : 0);
+    }
+
+    public function getConstitutionJS(): int
+    {
+        return $this->getConstitutionModifier() + ($this->getExtra('jscon') !== null ? $this->getExtra('jscon') : 0);
+    }
+
+    public function getIntelligenceJS(): int
+    {
+        return $this->getIntelligenceModifier() + ($this->getExtra('jsint') !== null ? $this->getExtra('jsint') : 0);
+    }
+
+    public function getWisdomJS(): int
+    {
+        return $this->getWisdomModifier() + ($this->getExtra('jswis') !== null ? $this->getExtra('jswis') : 0);
+    }
+
+    public function getCharismaJS(): int
+    {
+        return $this->getCharismaModifier() + ($this->getExtra('jscha') !== null ? $this->getExtra('jscha') : 0);
+    }
+
+
 }

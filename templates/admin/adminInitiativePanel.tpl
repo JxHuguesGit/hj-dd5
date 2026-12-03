@@ -8,10 +8,26 @@
     -->
 %3$s
 <div class="initiative-menu initiative-tracker-menu hidden">
+    <div class="menu-group">
+        <button type="button" class="menu-parent" aria-expanded="false">
+            Outils
+            <i aria-hidden="true" class="fa-solid fa-chevron-right"></i>
+        </button>
+        <div class="menu-children">
+            <button type="button" data-rank="child"
+                    data-bs-toggle="modal" data-bs-target="#diceRollerModal">
+                <i class="fa-solid fa-cube" aria-hidden="true"></i>
+                Dice Roller
+            </button>
+        </div>
+    </div>
+    <div class="menu-group">
+        <button type="button" class="menu-parent" aria-expanded="false">
+            Campagne
+            <i aria-hidden="true" class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
 <!--
-    <button title="Expand or collapse this section" class="flex w-full items-center justify-between px-4 pt-2.5 pb-1 text-left text-[10px] font-bold tracking-wider text-gray-500 uppercase transition hover:text-gray-300 svelte-x1i5gj">
-        Session Tools <i aria-hidden="true" class="fa-solid fa-chevron-down shrink-0 text-xs transition-transform -rotate-90 svelte-x1i5gj"></i>
-    </button>
     <button title="Expand or collapse this section" class="flex w-full items-center justify-between border-t border-gray-700 px-4 pt-2.5 pb-1 text-left text-[10px] font-bold tracking-wider text-gray-500 uppercase transition hover:text-gray-300 svelte-x1i5gj">
         Campaign <i aria-hidden="true" class="fa-solid fa-chevron-down shrink-0 text-xs transition-transform -rotate-90 svelte-x1i5gj"></i>
     </button>
@@ -84,10 +100,105 @@
         </div>
         <div role="dialog" aria-modal="true" aria-label="Fiche de monstre" class="panel-show-monster overlay d-none" tabindex="-1">
         </div>
+
+        <div id="diceRollerModal" role="dialog" aria-modal="true" aria-label="Dice roller" class="panel-show-rolls overlay" tabindex="-1">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>
+                        <i class="fa-solid fa-dice" aria-hidden="true"></i> Dice Roller
+                    </h3>
+                    <button aria-label="Close"><i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i></button>
+                </div>
+                <div class="panel-body px-5 py-4">
+                    <p class="title-section">Type de dé</p>
+                    <div class="dice-list">
+                        <button class="de">d4</button>
+                        <button class="de">d6</button>
+                        <button class="de">d8</button>
+                        <button class="de">d10</button>
+                        <button class="de">d12</button>
+                        <button class="de active">d20</button>
+                        <button class="de">d100</button>
+                    </div>
+                    <div class="qte-mod-block">
+                        <div class="block-quantity">
+                            <p class="title-section">Quantité</p>
+                            <div class="qte-mod-content">
+                                <button aria-label="Diminuer la quantité">
+                                    <i class="fa-solid fa-minus" aria-hidden="true"></i>
+                                </button>
+                                <input aria-label="Nombre de dés" type="number" min="1" max="99">
+                                <button aria-label="Augmenter la quantité">
+                                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="block-modifier">
+                            <p class="title-section">Modificateur</p>
+                            <div class="qte-mod-content">
+                                <button aria-label="Diminuer le modificateur">
+                                    <i class="fa-solid fa-minus" aria-hidden="true"></i>
+                                </button>
+                                <input aria-label="Modificateur" type="number" min="-99" max="99">
+                                <button aria-label="Augmenter le modificateur">
+                                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="saisie-inline">
+                        <span>1d20</span>
+                        <button>Lancer</button>
+                    </div>
+                    <div class="interface-resultat">
+                        <div class="dice-result">
+                            <div title="Die 1" class="de de-min">15</div>
+                            <div title="Die 1" class="de">15</div>
+                            <div title="Die 1" class="de de-max">15</div>
+                        </div>
+                        <p class="label">Total : <span class="text-amber-300">15</span></p>
+                        <button>Lancer à nouveau</button>
+                    </div>
+                    <div class="historic-list">
+                        <p class="title-section">Lancers récents</p>
+                        <div class="flex flex-col gap-1">
+                            <div class="historic-item">
+                                <span class="label">2d6+2</span>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="resultat">[4, 6]</span>
+                                    <span class="total">12</span>
+                                </div>
+                            </div>
+                            <div class="historic-item">
+                                <span class="label">1d20</span>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="resultat">[15]</span>
+                                    <span class="total">15</span>
+                                </div>
+                            </div>
+                            <div class="historic-item">
+                                <span class="label">1d20</span>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="resultat">[15]</span>
+                                    <span class="total">15</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </main>
     <aside class="ennemies" aria-label="">%5$s</aside>
 </div>
 
+<div class="toast-container top-0 end-0">%10$s</div>
+
+<!-- Bootstrap -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.min.js"
+    integrity="sha512-nKXmKvJyiGQy343jatQlzDprflyB5c+tKCzGP3Uq67v+lmzfnZUi/ZT+fc6ITZfSC5HhaBKUIvr/nTLCV+7F+Q=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
     integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="

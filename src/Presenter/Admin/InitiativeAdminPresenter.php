@@ -12,6 +12,7 @@ use src\Domain\Criteria\MonsterCriteria;
 use src\Domain\Entity\InitiativeTracker;
 use src\Factory\ReaderFactory;
 use src\Factory\ServiceFactory;
+use src\Presenter\ToastBuilder;
 use src\Renderer\TemplateRenderer;
 use src\Utils\Session;
 
@@ -20,7 +21,8 @@ final class InitiativeAdminPresenter
     public function __construct(
         private ReaderFactory $readerFactory,
         private ServiceFactory $serviceFactory,
-        private TemplateRenderer $renderer
+        private TemplateRenderer $renderer,
+        private ToastBuilder $toastBuilder
     ) {}
 
     public function getRendered(): TemplateRenderer
@@ -39,6 +41,7 @@ final class InitiativeAdminPresenter
         $criteria->characterType = 'player';
         $criteria->orderBy = [F::NAME => C::ASC];
         $partyMembers = $this->readerFactory->initTrackCharacter()->allItCharacters($criteria);
+        $toastContent = $this->toastBuilder->info('Piste de dés prête.');
 
         return $this->renderer->render(
             T::ADMININITIATIVEPANEL,
@@ -52,6 +55,7 @@ final class InitiativeAdminPresenter
                 $this->buildITHeaderPanel($initiativeTracker),
                 $this->serviceFactory->initiativeTracker()->buildIdContentPanel($allCombattants, $initiativeTracker),
                 $initiativeTracker->active ? 'combat-in-progress' : '',
+                $toastContent
             ]
         );
     }

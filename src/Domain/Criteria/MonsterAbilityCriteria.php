@@ -8,7 +8,7 @@ use src\Domain\Criteria\Attributes\Equals;
 final class MonsterAbilityCriteria extends BaseCriteria
 {
     #[Equals(F::TYPEID)]
-    public ?int $typeId = null;
+    public ?string $typeId = null;
 
     #[Equals(F::MONSTERID)]
     public ?int $monsterId = null;
