@@ -1,4 +1,5 @@
 <?php
+
 namespace src\Service\Formatter;
 
 use src\Constant\Bootstrap as B;
@@ -11,8 +12,7 @@ final class ShortcodeFormatter
 {
     public function __construct(
         private WpPostService $wpPostService
-    ) {
-    }
+    ) {}
 
     public function parse(string $content): string
     {
@@ -32,7 +32,7 @@ final class ShortcodeFormatter
                 $displayedRoll = $matches[1];
 
                 if (str_starts_with($displayedRoll, '+')) {
-                    $roll = '1d20'.$displayedRoll;
+                    $roll = '1d20' . $displayedRoll;
                 } else {
                     $roll = $displayedRoll;
                 }
@@ -59,7 +59,6 @@ final class ShortcodeFormatter
         $replace = ['<strong>', '</strong>', '<em>', '</em>', '<br/>'];
 
         return str_ireplace($search, $replace, $content);
-
     }
 
     private function parseSpell(string $content): string
@@ -79,30 +78,6 @@ final class ShortcodeFormatter
                 return Html::getLink(
                     htmlspecialchars($title),
                     UrlGenerator::spell($post->post_name)
-                );
-            },
-            $content
-        );
-    }
-
-    private function oldparseSpell(string $content): string
-    {
-        return preg_replace_callback(
-            '/\[spell\](.*?)\[\/spell\]/',
-            function (array $matches): string {
-
-                $title = trim($matches[1]);
-
-                $post = $this->wpPostService->getByTitle(ucfirst($title), 'sort');
-
-                if ($post === null) {
-                    return htmlspecialchars($title);
-                }
-
-                return Html::getLink(
-                    htmlspecialchars($title),
-                    UrlGenerator::spell($post->post_name),
-                    B::TEXT_DARK
                 );
             },
             $content

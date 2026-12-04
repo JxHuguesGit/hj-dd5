@@ -113,16 +113,17 @@ export function initMainContent() {
         event.preventDefault();
 
         const formula = String($button.attr('data-dice')).trim();
-        const match = formula.match(/^(\d+)d(\d+)([+-]\d+)?$/i);
+        const regex = /^(\d+)d(\d+)([+-]\d+)?$/i;
+        const match = regex.exec(formula);
 
         if (!match) {
             console.error('Formule de dés invalide :', formula);
             return;
         }
 
-        const diceCount = parseInt(match[1], 10);
-        const diceSides = parseInt(match[2], 10);
-        const modifier = match[3] ? parseInt(match[3], 10) : 0;
+        const diceCount = Number.parseInt(match[1], 10);
+        const diceSides = Number.parseInt(match[2], 10);
+        const modifier = match[3] ? Number.parseInt(match[3], 10) : 0;
 
         if (
             diceCount < 1 ||
@@ -182,7 +183,7 @@ export function initMainContent() {
         bootstrap.Toast.getOrCreateInstance($toast.get(0), {
             autohide: true,
             delay: 6000
-        }).show();        
+        }).show();
     }
 
     $(document)
@@ -375,7 +376,7 @@ export function initMainContent() {
         })
     ;
 
-        
+
     $(document).on('input', '#condition-rounds-input', function () {
         const rounds = Number.parseInt($(this).val(), 10) || 1;
 

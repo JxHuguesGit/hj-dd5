@@ -59,35 +59,46 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
         };
     }
 
+    private function initBoolean(
+        Monster &$monster,
+        bool &$hasChanged,
+        string $field,
+        $value
+    ): void {
+        // Gestion des booléens
+        $boolValue = ($value === $field ? 1 : 0);
+        if ($monster->$field != ($value === $field ? 1 : 0)) {
+            $monster->$field = $boolValue;
+            $hasChanged = true;
+        }
+    }
+
     private function initEntity(Monster &$monster, bool &$hasChanged): void
     {
         foreach (Monster::EDITABLE_FIELDS as $field) {
             $value = Session::fromPost($field, 'err');
             if (in_array($field, [F::LEGENDARY])) {
-                // Gestion des booléens
-                $boolValue = ($value === $field ? 1 : 0);
-                if ($monster->$field != ($value === $field ? 1 : 0)) {
-                    $monster->$field = $boolValue;
-                    $hasChanged = true;
-                    $this->toastContent .= $this->toastBuilder->debug("Mise à jour Legendary.");
-                }
-            } elseif (F::MSTTYPEID === $field) {
+                $this->initBoolean($monster, $hasChanged, $field, $value);
+                continue;
+            }
+
+            if (F::MSTTYPEID === $field) {
                 [$typeId, $subTypeId] = explode('|', $value);
-                if ($monster->monstreTypeId != $typeId || (0+$monster->monsterSubTypeId) != $subTypeId) {
+                if ($monster->monstreTypeId != $typeId || (0 + $monster->monsterSubTypeId) != $subTypeId) {
                     $monster->monstreTypeId = $typeId;
                     $monster->monsterSubTypeId = $subTypeId;
                     $hasChanged = true;
-                    $this->toastContent .= $this->toastBuilder->debug("Mise à jour Type & Sous-type.");
                 }
-            } elseif ($value != 'err' && $monster->$field != $value) {
-                // Champ standard
-                $monster->$field    = $value;
-                $hasChanged = true;
-                $this->toastContent .= $this->toastBuilder->debug("Mise à jour [$field].");
-            } else {
-                // Soit le champ n'a pas changé, soit il n'a pas été saisi (err)
-                // Quoi qu'il en soit, on l'ignore.
+                continue;
             }
+
+            if ($value === 'err' || $monster->$field == $value) {
+                continue;
+            }
+
+            // Champ standard
+            $monster->$field    = $value;
+            $hasChanged = true;
         }
 
         $this->initExtra($monster, $hasChanged);
@@ -118,19 +129,15 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
         $newMonsterTypeSpeeds = new Collection();
         foreach ($speedTypes as $speedType) {
             $monsterSpeedType = $monster->speed($speedType->id);
-            if ($speed[$speedType->frTag] === null && $monsterSpeedType !== null) {
+            if (
                 // Si elle existait et n'existe plus
-                $hasChanged = true;
-                $this->speedChanged = true;
-            } elseif ($speed[$speedType->frTag] !== null && $monsterSpeedType === null) {
+                $speed[$speedType->frTag] === null && $monsterSpeedType !== null ||
                 // Si elle n'existait pas et existe maintenant
-                $hasChanged = true;
-                $this->speedChanged = true;
-            } elseif ((
+                $speed[$speedType->frTag] !== null && $monsterSpeedType === null ||
+                // Si elle existait mais a évolué
                 $value[$speedType->frTag] != $monsterSpeedType->value ||
                 $comp[$speedType->frTag] != $monsterSpeedType->extra
-            )) {
-                // Si elle existait mais a évolué
+            ) {
                 $hasChanged = true;
                 $this->speedChanged = true;
             }

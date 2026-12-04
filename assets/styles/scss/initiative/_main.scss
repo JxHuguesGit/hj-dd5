@@ -1548,7 +1548,7 @@
                         }
 
                         button {
-                            appearance: button;
+                            appearance: auto;
                             padding: 6px 20px;
                             border: 0;
                             border-radius: 4px;
@@ -1562,7 +1562,7 @@
                             line-height: 20px;
 
                             cursor: pointer;
-                            transition: all .15s cubic-bezier(.4, 0, .2, 1);
+                            transition: background .15s cubic-bezier(.4, 0, .2, 1);
 
                             &:hover {
                                 background: $color-roll-accent-hover;
@@ -1644,7 +1644,7 @@
                             line-height: 20px;
 
                             cursor: pointer;
-                            transition: all .15s cubic-bezier(.4, 0, .2, 1);
+                            transition: background .15s cubic-bezier(.4, 0, .2, 1);
 
                             &:hover {
                                 background: $color-button-primary;

@@ -55,15 +55,15 @@ final class ShowModalMonsterAction
     private function getMonsterActions(Monster $monster, string $type): string
     {
         switch ($type) {
-            case 'R' :
+            case 'R':
                 $abilities = $monster->reactions();
                 $title     = 'Réactions';
-            break;
-            case 'A' :
-            default :
+                break;
+            case 'A':
+            default:
                 $abilities = $monster->actions();
                 $title     = 'Actions';
-            break;
+                break;
         }
 
         $complete = '';
@@ -181,7 +181,7 @@ final class ShowModalMonsterAction
         ////////////////////////////////////////////////////////////////////////
         // HP
         $strExtraHp = $monster->getExtra('hp');
-        preg_match("#^\(([0-9d +]*)?#", $strExtraHp, $matches);
+        preg_match("#^\(([0-9d +]+)?#", $strExtraHp, $matches);
         $strHp = $monster->hp .
             ' (<button class="dice-btn" data-dice="' .
             str_replace(' ', '', trim($matches[1])) .
@@ -196,11 +196,11 @@ final class ShowModalMonsterAction
         $strSpeed = '';
         foreach ($mstSpeedTypes as $mstSpeedType) {
             $speedType = $this->readerFactory->speedType()->speedTypeById($mstSpeedType->typeSpeedId);
-            if ($speedType->name!='Marche') {
+            if ($speedType->name != 'Marche') {
                 $strSpeed .= $speedType->name . ' ';
             }
             $strSpeed .= $mstSpeedType->value . ' m';
-            if ($mstSpeedType->extra!='') {
+            if ($mstSpeedType->extra != '') {
                 $strSpeed .= ' (' . $mstSpeedType->extra . ')';
             }
             $strSpeed .= ', ';
@@ -216,7 +216,7 @@ final class ShowModalMonsterAction
 
         ////////////////////////////////////////////////////////////////////////
         // Initiative
-        $strInitiative = $this->formatModifier($monster->initiative) . ' (' . (10 + $monster->initiative). ')';
+        $strInitiative = $this->formatModifier($monster->initiative) . ' (' . (10 + $monster->initiative) . ')';
         ////////////////////////////////////////////////////////////////////////
 
         $attributes = [
@@ -232,6 +232,5 @@ final class ShowModalMonsterAction
             T::MODAL_MONSTER_OVERVIEW,
             $attributes
         );
-        
     }
 }
