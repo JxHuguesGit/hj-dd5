@@ -14,6 +14,16 @@ use src\Repository\MonsterSpeedTypeRepository;
 use src\Service\Domain\MonsterAbilitiesService;
 use src\Service\Reader\MonsterSpeedTypeReader;
 
+/*==============================================================================
+ * Aggregate Root.
+ *
+ * Le nombre de méthodes publiques est volontairement élevé.
+ * Elles représentent principalement des points d'accès au domaine
+ * (stats, combat, relations, classification...) et non des
+ * responsabilités distinctes.
+==============================================================================*/
+
+/** @SuppressWarnings("php:S1448") */
 final class Monster extends Entity
 {
     public const FIELDS = [
@@ -54,6 +64,7 @@ final class Monster extends Entity
 
         F::ALIGNNAME,
     ];
+
     public const FIELD_TYPES = [
         F::FRNAME       => FieldType::STRING,
         F::NAME         => FieldType::STRING,
@@ -196,34 +207,22 @@ final class Monster extends Entity
     // -------------------------------------------------
     public function type(): MonsterType
     {
-        if ($this->typeEntity === null) {
-            $this->typeEntity = new MonsterType($this);
-        }
-        return $this->typeEntity;
+        return $this->lazy('typeEntity', MonsterType::class);
     }
 
     public function subType(): MonsterSubType
     {
-        if ($this->subTypeEntity === null) {
-            $this->subTypeEntity = new MonsterSubType($this);
-        }
-        return $this->subTypeEntity;
+        return $this->lazy('subTypeEntity', MonsterSubType::class);
     }
 
     public function reference(): MonsterReference
     {
-        if ($this->referenceEntity === null) {
-            $this->referenceEntity = new MonsterReference($this);
-        }
-        return $this->referenceEntity;
+        return $this->lazy('referenceEntity', MonsterReference::class);
     }
 
     public function alignment(): MonsterAlignment
     {
-        if ($this->alignmentEntity === null) {
-            $this->alignmentEntity = new MonsterAlignment($this);
-        }
-        return $this->alignmentEntity;
+        return $this->lazy('alignmentEntity', MonsterAlignment::class);
     }
 
     // -------------------------------------------------
@@ -254,103 +253,66 @@ final class Monster extends Entity
         $this->speedTypeEntities = $speedTypeEntities;
     }
 
+    private function abilities(): MonsterAbilitiesService
+    {
+        if ($this->services === null) {
+            $this->services = new MonsterAbilitiesService($this->id);
+        }
+
+        return $this->services;
+    }
+
+    private function loadCollection(
+        string $property,
+        string $method
+    ): Collection {
+        return $this->$property ??=
+            $this->abilities()->$method();
+    }
+
     public function traits(): Collection
     {
-        if ($this->traits === null) {
-            if ($this->services === null) {
-                $this->services = new MonsterAbilitiesService($this->id);
-            }
-            $this->traits = $this->services->getTraits();
-        }
-        return $this->traits;
+        return $this->loadCollection('traits', 'getTraits');
     }
 
     public function actions(): Collection
     {
-        if ($this->actions === null) {
-            if ($this->services === null) {
-                $this->services = new MonsterAbilitiesService($this->id);
-            }
-            $this->actions = $this->services->getActions();
-        }
-        return $this->actions;
+        return $this->loadCollection('actions', 'getActions');
     }
 
     public function bonusActions(): Collection
     {
-        if ($this->bonusActions === null) {
-            if ($this->services === null) {
-                $this->services = new MonsterAbilitiesService($this->id);
-            }
-            $this->bonusActions = $this->services->getBonusActions();
-        }
-        return $this->bonusActions;
+        return $this->loadCollection('bonusActions', 'getBonusActions');
     }
 
     public function reactions(): Collection
     {
-        if ($this->reactions === null) {
-            if ($this->services === null) {
-                $this->services = new MonsterAbilitiesService($this->id);
-            }
-            $this->reactions = $this->services->getReactions();
-        }
-        return $this->reactions;
+        return $this->loadCollection('reactions', 'getReactions');
     }
 
     public function legendaryActions(): Collection
     {
-        if ($this->legendaryActions === null) {
-            if ($this->services === null) {
-                $this->services = new MonsterAbilitiesService($this->id);
-            }
-            $this->legendaryActions = $this->services->getLegendaryActions();
-        }
-        return $this->legendaryActions;
+        return $this->loadCollection('legendaryActions', 'getLegendaryActions');
     }
 
     public function skills(): Collection
     {
-        if ($this->skills === null) {
-            if ($this->services === null) {
-                $this->services = new MonsterAbilitiesService($this->id);
-            }
-            $this->skills = $this->services->getSkills();
-        }
-        return $this->skills;
+        return $this->loadCollection('skills', 'getSkills');
     }
 
     public function languages(): Collection
     {
-        if ($this->langages === null) {
-            if ($this->services === null) {
-                $this->services = new MonsterAbilitiesService($this->id);
-            }
-            $this->langages = $this->services->getLanguages();
-        }
-        return $this->langages;
+        return $this->loadCollection('langages', 'getLanguages');
     }
 
     public function conditions(): Collection
     {
-        if ($this->conditions === null) {
-            if ($this->services === null) {
-                $this->services = new MonsterAbilitiesService($this->id);
-            }
-            $this->conditions = $this->services->getConditions();
-        }
-        return $this->conditions;
+        return $this->loadCollection('conditions', 'getConditions');
     }
 
     public function resistances(): Collection
     {
-        if ($this->resistances === null) {
-            if ($this->services === null) {
-                $this->services = new MonsterAbilitiesService($this->id);
-            }
-            $this->resistances = $this->services->getResistances();
-        }
-        return $this->resistances;
+        return $this->loadCollection('resistances', 'getResistances');
     }
 
     // -------------------------------------------------

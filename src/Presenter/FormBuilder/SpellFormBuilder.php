@@ -59,75 +59,13 @@ class SpellFormBuilder extends AbstractFormBuilder implements FormBuilderInterfa
         $selectWordpress       = $this->buildWordpress($entityWpPostId);
         $spellClassesSelection = $this->buildClassesSelection($entity);
         $spellClasses          = $this->buildClasses();
-        $castingTimes          = $this->buildCastingTimes();
-        $spellRanges           = $this->buildRanges();
-        $spellDurations        = $this->buildDurations();
         $spellComponents       = $this->buildComponents();
         $spellEnhancements     = $this->buildEnhancements();
         $spellTriggers         = $this->buildTriggers();
 
-        $rituelParams = [C::OUTERDIVCLASS => B::COL_MD_3 . ' ' . B::MB3];
-        if ($entity->rituel) {
-            $rituelParams[C::CHECKED] = true;
-        }
-        $concentrationParams = [C::OUTERDIVCLASS => B::COL_MD_3];
-        if ($entity->concentration) {
-            $concentrationParams[C::CHECKED] = true;
-        }
-        $vParams = [C::OUTERDIVCLASS => B::COL_MD_3];
-        if (strpos($entity->components, 'V') !== false) {
-            $vParams[C::CHECKED] = true;
-        }
-        $sParams = [C::OUTERDIVCLASS => B::COL_MD_3];
-        if (strpos($entity->components, 'S') !== false) {
-            $sParams[C::CHECKED] = true;
-        }
         ///////////////////////////
         // Fieldset Interne (TI, Portée, Durée,)
-        $paramsFieldsetInterne = [
-            C::CSSCLASS => [C::CSSCLASS => 'col-md-10 row mx-0'],
-            'hasLegend' => false,
-        ];
-        $fieldsetInterne = new FieldsetField('', false, $paramsFieldsetInterne);
-        $fieldsetInterne
-            ->addField(new SelectField(
-                F::CASTINGTIMEID,
-                "Temps d'incantation",
-                $entity->castingTimeId,
-                $castingTimes,
-                [C::OUTERDIVCLASS => B::COL_MD_4]
-            ))
-            ->addField(new SelectField(
-                F::DURATIONID,
-                L::DURATION,
-                $entity->durationId,
-                $spellDurations,
-                [C::OUTERDIVCLASS => B::COL_MD_4 . ' ' . B::MB3]
-            ))
-            ->addField(new SelectField(
-                F::RANGEID,
-                L::RANGE,
-                $entity->rangeId,
-                $spellRanges,
-                [C::OUTERDIVCLASS => B::COL_MD_4]
-            ))
-            ->addField(new CheckboxField(
-                F::RITUEL,
-                'Rituel',
-                'rituel',
-                false,
-                $rituelParams
-            ))
-            ->addField(new CheckboxField(
-                F::CONCENTRATION,
-                'Concentration',
-                'concentration',
-                false,
-                $concentrationParams
-            ))
-            ->addField(new CheckboxField('cm_v', 'V', 'v', false, $vParams))
-            ->addField(new CheckboxField('cm_s', 'S', 's', false, $sParams))
-        ;
+        $fieldsetInterne = $this->buildFieldSetTiPorteeDuree($entity);
 
         //////////////////////////
         // FieldForm Nom du sort
@@ -241,6 +179,75 @@ class SpellFormBuilder extends AbstractFormBuilder implements FormBuilderInterfa
         }
         $form->addField($fieldset);
         return $form;
+    }
+
+    private function buildFieldSetTiPorteeDuree(object $entity): FieldsetField
+    {
+        $castingTimes   = $this->buildCastingTimes();
+        $spellRanges    = $this->buildRanges();
+        $spellDurations = $this->buildDurations();
+        $rituelParams   = [C::OUTERDIVCLASS => B::COL_MD_3 . ' ' . B::MB3];
+        if ($entity->rituel) {
+            $rituelParams[C::CHECKED] = true;
+        }
+        $concentrationParams = [C::OUTERDIVCLASS => B::COL_MD_3];
+        if ($entity->concentration) {
+            $concentrationParams[C::CHECKED] = true;
+        }
+        $vParams = [C::OUTERDIVCLASS => B::COL_MD_3];
+        if (strpos($entity->components, 'V') !== false) {
+            $vParams[C::CHECKED] = true;
+        }
+        $sParams = [C::OUTERDIVCLASS => B::COL_MD_3];
+        if (strpos($entity->components, 'S') !== false) {
+            $sParams[C::CHECKED] = true;
+        }
+
+        $paramsFieldsetInterne = [
+            C::CSSCLASS => [C::CSSCLASS => 'col-md-10 row mx-0'],
+            'hasLegend' => false,
+        ];
+        $fieldsetInterne = new FieldsetField('', false, $paramsFieldsetInterne);
+        $fieldsetInterne
+            ->addField(new SelectField(
+                F::CASTINGTIMEID,
+                "Temps d'incantation",
+                $entity->castingTimeId,
+                $castingTimes,
+                [C::OUTERDIVCLASS => B::COL_MD_4]
+            ))
+            ->addField(new SelectField(
+                F::DURATIONID,
+                L::DURATION,
+                $entity->durationId,
+                $spellDurations,
+                [C::OUTERDIVCLASS => B::COL_MD_4 . ' ' . B::MB3]
+            ))
+            ->addField(new SelectField(
+                F::RANGEID,
+                L::RANGE,
+                $entity->rangeId,
+                $spellRanges,
+                [C::OUTERDIVCLASS => B::COL_MD_4]
+            ))
+            ->addField(new CheckboxField(
+                F::RITUEL,
+                'Rituel',
+                'rituel',
+                false,
+                $rituelParams
+            ))
+            ->addField(new CheckboxField(
+                F::CONCENTRATION,
+                'Concentration',
+                'concentration',
+                false,
+                $concentrationParams
+            ))
+            ->addField(new CheckboxField('cm_v', 'V', 'v', false, $vParams))
+            ->addField(new CheckboxField('cm_s', 'S', 's', false, $sParams))
+        ;
+        return $fieldsetInterne;
     }
 
     private function buildClassesSelection(Spell $spell): array

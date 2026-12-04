@@ -6,6 +6,13 @@ use src\Constant\Constant as C;
 use src\Exception\KeyAlreadyUse;
 use src\Exception\KeyInvalid;
 
+/*==============================================================================
+Classe utilitaire représentant une collection générique. Le nombre de méthodes
+est volontairement élevé car elles implémentent les opérations usuelles
+attendues d'une API de collection (map, filter, find, merge, sort, etc.).
+==============================================================================*/
+
+/** @SuppressWarnings("php:S1448") */
 class Collection implements \IteratorAggregate, \Countable
 {
     public function __construct(

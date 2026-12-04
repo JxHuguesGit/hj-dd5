@@ -1,25 +1,35 @@
 <?php
+
 namespace src\Domain\Monster;
 
 use src\Constant\Field as F;
 
+/*==============================================================================
+Classe utilitaire d'accès aux scores d'un monstre. On a un triplet pour chaque
+caractéristique, le nombre de méthodes est volontairement élevé.
+==============================================================================*/
+
+/** @SuppressWarnings("php:S1448") */
 final class CharacterStats
 {
+    private const SCORES = [
+        'str' => F::STRSCORE,
+        'dex' => F::DEXSCORE,
+        'con' => F::CONSCORE,
+        'int' => F::INTSCORE,
+        'wis' => F::WISSCORE,
+        'cha' => F::CHASCORE,
+    ];
+
     public function __construct(
         private Monster $monster
     ) {}
 
     public function getScore(string $carac): int
     {
-        return match ($carac) {
-            'str'   => $this->getStrength(),
-            'dex'   => $this->getDexterity(),
-            'con'   => $this->getConstitution(),
-            'int'   => $this->getIntelligence(),
-            'wis'   => $this->getWisdom(),
-            'cha'   => $this->getCharisma(),
-            default => 0,
-        };
+        return $this->monster->getField(
+            self::SCORES[$carac] ?? 0
+        );
     }
 
     public function getExtra(string $carac): ?int
@@ -27,34 +37,22 @@ final class CharacterStats
         return $this->monster->getExtra($carac);
     }
 
-    public function getStrength(): int
+    public function getModifier(int $score): int
     {
-        return $this->monster->getField(F::STRSCORE);
+        return intdiv($score - 10, 2);
     }
 
-    public function getDexterity(): int
+    public function getModifierByStat(string $carac): int
     {
-        return $this->monster->getField(F::DEXSCORE);
+        return $this->getModifier(
+            $this->getScore($carac)
+        );
     }
 
-    public function getConstitution(): int
+    public function getSavingThrow(string $carac): int
     {
-        return $this->monster->getField(F::CONSCORE);
-    }
-
-    public function getIntelligence(): int
-    {
-        return $this->monster->getField(F::INTSCORE);
-    }
-
-    public function getWisdom(): int
-    {
-        return $this->monster->getField(F::WISSCORE);
-    }
-
-    public function getCharisma(): int
-    {
-        return $this->monster->getField(F::CHASCORE);
+        return $this->getModifierByStat($carac)
+            + ($this->getExtra('js' . $carac) ?? 0);
     }
 
     public function getProficiencyBonus(): int
@@ -67,74 +65,99 @@ final class CharacterStats
         return $this->monster->getField(F::PERCPASSIVE);
     }
 
+    // =====================================================
+    // Façades métier lisibles
+    // =====================================================
+    public function getStrength(): int
+    {
+        return $this->getScore('str');
+    }
+
+    public function getDexterity(): int
+    {
+        return $this->getScore('dex');
+    }
+
+    public function getConstitution(): int
+    {
+        return $this->getScore('con');
+    }
+
+    public function getIntelligence(): int
+    {
+        return $this->getScore('int');
+    }
+
+    public function getWisdom(): int
+    {
+        return $this->getScore('wis');
+    }
+
+    public function getCharisma(): int
+    {
+        return $this->getScore('cha');
+    }
+
     /* =========================
        Méthodes métier utiles
        ========================= */
-
-    public function getModifier(int $score): int
-    {
-        return intdiv($score - 10, 2);
-    }
-
     public function getStrengthModifier(): int
     {
-        return $this->getModifier($this->getStrength());
+        return $this->getModifierByStat('str');
     }
 
     public function getDexterityModifier(): int
     {
-        return $this->getModifier($this->getDexterity());
+        return $this->getModifierByStat('dex');
     }
 
     public function getConstitutionModifier(): int
     {
-        return $this->getModifier($this->getConstitution());
+        return $this->getModifierByStat('con');
     }
 
     public function getIntelligenceModifier(): int
     {
-        return $this->getModifier($this->getIntelligence());
+        return $this->getModifierByStat('int');
     }
 
     public function getWisdomModifier(): int
     {
-        return $this->getModifier($this->getWisdom());
+        return $this->getModifierByStat('wis');
     }
 
     public function getCharismaModifier(): int
     {
-        return $this->getModifier($this->getCharisma());
+        return $this->getModifierByStat('cha');
     }
 
     public function getStrengthJS(): int
     {
-        return $this->getStrengthModifier() + ($this->getExtra('jsstr') !== null ? $this->getExtra('jsstr') : 0);
+        return $this->getSavingThrow('str');
     }
 
     public function getDexterityJS(): int
     {
-        return $this->getDexterityModifier() + ($this->getExtra('jsdex') !== null ? $this->getExtra('jsdex') : 0);
+        return $this->getSavingThrow('dex');
     }
 
     public function getConstitutionJS(): int
     {
-        return $this->getConstitutionModifier() + ($this->getExtra('jscon') !== null ? $this->getExtra('jscon') : 0);
+        return $this->getSavingThrow('con');
     }
 
     public function getIntelligenceJS(): int
     {
-        return $this->getIntelligenceModifier() + ($this->getExtra('jsint') !== null ? $this->getExtra('jsint') : 0);
+        return $this->getSavingThrow('int');
     }
 
     public function getWisdomJS(): int
     {
-        return $this->getWisdomModifier() + ($this->getExtra('jswis') !== null ? $this->getExtra('jswis') : 0);
+        return $this->getSavingThrow('wis');
     }
 
     public function getCharismaJS(): int
     {
-        return $this->getCharismaModifier() + ($this->getExtra('jscha') !== null ? $this->getExtra('jscha') : 0);
+        return $this->getSavingThrow('cha');
     }
-
-
 }
