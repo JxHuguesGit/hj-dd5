@@ -15,9 +15,9 @@
         <div class="monster-overview">%3$s</div>
         <div class="monster-section">%4$s</div>
         <div class="monster-section-content">%5$s</div>
-        <div class="monster-section d-none">%6$s</div>
-        <div class="monster-section">%7$s</div>
-        <div class="monster-section">%8$s</div>
+        %6$s
+        %7$s
+        %8$s
         <!--
         <div class="monster-section">
             <h4>Traits</h4>

@@ -11,6 +11,7 @@ use src\Enum\ExperienceEnum;
 use src\Factory\ReaderFactory;
 use src\Presenter\ToastBuilder;
 use src\Renderer\TemplateRenderer;
+use src\Service\Formatter\MonsterFormatter;
 use src\Service\Formatter\ShortcodeFormatter;
 use src\Utils\Html;
 use src\Utils\Session;
@@ -19,6 +20,7 @@ final class ShowModalMonsterAction
 {
     public function __construct(
         private ReaderFactory $readerFactory,
+        private MonsterFormatter $monsterFormatter,
         private ShortcodeFormatter $shortCodeFormatter,
         private ToastBuilder $toastBuilder,
         private TemplateRenderer $renderer
@@ -37,7 +39,7 @@ final class ShowModalMonsterAction
             $this->getMonsterOverview($monster),
             $this->getMonsterScores($monster),
             $this->getMonsterAbilities($monster),
-            '',
+            $this->getMonsterActions($monster, 'T'),
             $this->getMonsterActions($monster, 'A'),
             $this->getMonsterActions($monster, 'R'),
         ];
@@ -55,6 +57,10 @@ final class ShowModalMonsterAction
     private function getMonsterActions(Monster $monster, string $type): string
     {
         switch ($type) {
+            case 'T':
+                $abilities = $monster->traits();
+                $title     = 'Traits';
+                break;
             case 'R':
                 $abilities = $monster->reactions();
                 $title     = 'Réactions';
@@ -67,12 +73,20 @@ final class ShowModalMonsterAction
         }
 
         $complete = '';
-        foreach ($abilities as $ability) {
-            $description = $this->shortCodeFormatter->parse($ability->description);
-            $complete .= Html::getBalise('p', Html::getBalise('strong', $ability->name) . '. ' . $description);
+        if ($abilities->isEmpty()) {
+            return Html::getDiv($complete, [C::CSSCLASS => 'monster-section d-none']);
         }
-        return Html::getBalise('h4', $title) .
-            Html::getDiv($complete, [C::CSSCLASS => 'section-content']);
+
+        foreach ($abilities as $ability) {
+            $power = $this->readerFactory->power()->powerById($ability->powerId);
+            $description = $this->shortCodeFormatter->parse($power->description);
+            $complete .= Html::getBalise('p', Html::getBalise('strong', $power->name) . '. ' . $description);
+        }
+        return Html::getDiv(
+            Html::getBalise('h4', $title) .
+                Html::getDiv($complete, [C::CSSCLASS => 'section-content']),
+            [C::CSSCLASS => 'monster-section']
+        );
     }
 
     private function formatAbility(string $titre, string $contenu): string
@@ -85,9 +99,47 @@ final class ShowModalMonsterAction
         $complete = '';
 
         ////////////////////////////////////////////////////////////////////////
+        // Résistances
+        $monsterResistances = $monster->resistances();
+        $contenuResistances = '';
+        $contenuImmunites = '';
+        if (!$monsterResistances->isEmpty()) {
+            foreach ($monsterResistances as $monsterResistance) {
+                $typeDamage = $this->readerFactory->damageType()->damageTypeById($monsterResistance->typeDamageId);
+                if ('R' === $monsterResistance->typeResistanceId) {
+                    $contenuResistances .= $typeDamage->name . ', ';
+                } elseif ('I' === $monsterResistance->typeResistanceId) {
+                    $contenuImmunites .= $typeDamage->name . ', ';
+                }
+            }
+            if ('' !== $contenuResistances) {
+                $complete .= $this->formatAbility('Résistances', trim($contenuResistances, ', '));
+            }
+            $contenuImmunites = trim($contenuImmunites, ', ');
+        }
+        ////////////////////////////////////////////////////////////////////////
+
+        ////////////////////////////////////////////////////////////////////////
+        // Immunités
+        if ('' !== $contenuImmunites) {
+            $contenuImmunites .= ' ; ';
+        }
+        $monsterConditions = $monster->conditions();
+        if (!$monsterConditions->isEmpty()) {
+            foreach ($monsterConditions as $monsterCondition) {
+                $condition = $this->readerFactory->condition()->conditionById($monsterCondition->conditionId);
+                $contenuImmunites .= $condition->name . ', ';
+            }
+        }
+        if ('' !== $contenuImmunites) {
+            $complete .= $this->formatAbility('Immunités', trim(trim($contenuImmunites, ', '), ' ; '));
+        }
+        ////////////////////////////////////////////////////////////////////////
+
+        ////////////////////////////////////////////////////////////////////////
         // Compétences
         $monsterSkills = $monster->skills();
-        if (!empty($monsterSkills)) {
+        if (!$monsterSkills->isEmpty()) {
             $contenu = '';
             foreach ($monsterSkills as $monsterSkill) {
                 $skill = $this->readerFactory->skill()->skillById($monsterSkill->skillId);
@@ -100,37 +152,45 @@ final class ShowModalMonsterAction
 
         ////////////////////////////////////////////////////////////////////////
         // Sens
+        $monsterVisions = $monster->visions();
         $contenu = '';
-        if ($contenu != '') {
+        if (!$monsterVisions->isEmpty()) {
+            foreach ($monsterVisions as $monsterVision) {
+                $visionType = $this->readerFactory->visionType()->visionTypeById($monsterVision->typeVisionId);
+                $value = $monsterVision->value;
+                $contenu .= $visionType->name . ' ' . $value . ' m, ';
+            }
             $contenu = trim($contenu, ', ') . ' ; ';
         }
-        $contenu .= 'Perception passive ' . $monster->percPassive;
-        $complete .= $this->formatAbility('Sens', trim($contenu, ', '));
+        $perceptionPassive = 10 + $monster->stats()->getWisdomModifier();
+        $contenu .= 'Perception passive ' . $perceptionPassive;
+        $complete .= $this->formatAbility('Sens', $contenu);
         ////////////////////////////////////////////////////////////////////////
 
         ////////////////////////////////////////////////////////////////////////
         // Langues
         $monsterLanguages = $monster->languages();
-        if (!empty($monsterLanguages)) {
+        if (!$monsterLanguages->isEmpty()) {
             $contenu = '';
             foreach ($monsterLanguages as $monsterLanguage) {
                 $language = $this->readerFactory->language()->languageById($monsterLanguage->languageId);
                 $contenu .= $language->name . ', ';
             }
             $complete .= $this->formatAbility('Langues', trim($contenu, ', '));
+        } else {
+            $complete .= $this->formatAbility('Langues', 'aucune');
         }
         ////////////////////////////////////////////////////////////////////////
 
         ////////////////////////////////////////////////////////////////////////
         // Bonus de maîtrise
-        $complete .= $this->formatAbility('Bonus de Maîtrise', $this->formatModifier($monster->profBonus));
+        $bm = $this->monsterFormatter->getBmFromCr($monster->cr);
+        $complete .= $this->formatAbility('Bonus de Maîtrise', $this->formatModifier($bm));
         ////////////////////////////////////////////////////////////////////////
 
         /*
         <>Immunités</span>
         <>Fire</span>
-        <>Résistances</span>
-        <>Bludgeoning, Lightning, Piercing, Slashing</span>
         <>Vulnerabilités</span>
         <>Bludgeoning</span>
         <></span>
@@ -210,13 +270,14 @@ final class ShowModalMonsterAction
 
         ////////////////////////////////////////////////////////////////////////
         // Facteur de Puisance
-        $strFP = $monster->cr;
+        $strFP = $this->monsterFormatter->formatCR($monster->cr);
         $strXp = ExperienceEnum::fromFactor($monster->cr)->xp();
         ////////////////////////////////////////////////////////////////////////
 
         ////////////////////////////////////////////////////////////////////////
         // Initiative
-        $strInitiative = $this->formatModifier($monster->initiative) . ' (' . (10 + $monster->initiative) . ')';
+        $bonusInitiative = $monster->stats()->getDexterityModifier();
+        $strInitiative = $this->formatModifier($bonusInitiative) . ' (' . (10 + $bonusInitiative) . ')';
         ////////////////////////////////////////////////////////////////////////
 
         $attributes = [

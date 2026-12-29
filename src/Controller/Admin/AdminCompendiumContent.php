@@ -15,6 +15,7 @@ final class AdminCompendiumContent implements AdminContentInterface
     public function getContent(): string
     {
         return match ($this->currentId) {
+            C::WEAPONS  => $this->compendiumFactory->weapon()->render(),
             C::FEATS    => $this->compendiumFactory->feat()->render(),
             C::MONSTERS => $this->compendiumFactory->monster()->render(),
             C::SKILLS   => $this->compendiumFactory->skill()->render(),

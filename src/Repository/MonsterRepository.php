@@ -52,7 +52,7 @@ class MonsterRepository extends Repository implements MonsterRepositoryInterface
             . ", tm." . F::NAME . " AS " . F::TYPMSTNAME . ", " . F::ABBR . ", tm.id AS " . F::MSTTYPEID
             . ", stm." . F::NAME . " AS " . F::SSTYPMSTNAME
             . ", a." . F::NAME . " AS " . F::ALIGNNAME
-            . ", r." . F::NAME . " AS " . F::REFNAME
+            . ", r." . F::NAME . " AS " . F::SOURCENAME . ", r." . F::CODE . " AS " . F::SOURCECODE
             . " FROM " . Table::MONSTER . " m
             INNER JOIN " . Table::TYPEMONSTRE . " tm ON tm.id = " . F::MSTTYPEID . "
             LEFT JOIN " . Table::SSTYPEMONSTRE . " stm ON stm.id = " . F::MSTSSTYPID . "

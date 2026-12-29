@@ -41,6 +41,9 @@ final class InitiativeAdminPresenter
         $criteria->characterType = 'player';
         $criteria->orderBy = [F::NAME => C::ASC];
         $partyMembers = $this->readerFactory->initTrackCharacter()->allItCharacters($criteria);
+        $criteria->initiativeTrackerId = null;
+        $criteria->neqInitiativeTrackerId = $initiativeTracker->id;
+        $nonPartyMembers = $this->readerFactory->initTrackCharacter()->allItCharacters($criteria);
         $toastContent = $this->toastBuilder->info('Piste de dés prête.');
 
         return $this->renderer->render(
@@ -49,7 +52,7 @@ final class InitiativeAdminPresenter
                 PLUGINS_DD5,
                 date('YmdHis'),
                 $this->buildITHeader($initiativeTracker),
-                $this->buildITPartyAside($partyMembers),
+                $this->buildITPartyAside($partyMembers, $nonPartyMembers),
                 $this->buildITEnnemyAside(),
                 !$partyMembers->isEmpty() ? 'has-combatants' : '',
                 $this->buildITHeaderPanel($initiativeTracker),
@@ -72,11 +75,19 @@ final class InitiativeAdminPresenter
         );
     }
 
-    private function buildITPartyAside(Collection $partyMembers): string
+    private function buildITPartyAside(Collection $partyMembers, Collection $nonPartyMembers): string
     {
         $listPartyMembers = '';
         foreach ($partyMembers as $partyMember) {
-            $listPartyMembers .= $this->serviceFactory->initTrackCharacter()->buildAsidePartyMember($partyMember);
+            $listPartyMembers .= $this->serviceFactory
+                ->initTrackCharacter()
+                ->buildAsidePartyMember($partyMember);
+        }
+        $listNonPartyMembers = '';
+        foreach ($nonPartyMembers as $nonPartyMember) {
+            $listNonPartyMembers .= $this->serviceFactory
+                ->initTrackCharacter()
+                ->buildOptionNonPartyMember($nonPartyMember);
         }
 
         return $this->renderer->render(
@@ -88,6 +99,8 @@ final class InitiativeAdminPresenter
                 $partyMembers->isEmpty() ? '' : B::DNONE,
                 // On affiche la liste des personnages listés
                 $listPartyMembers,
+                // On affiche la liste des personnages en base pour la modale de chargement
+                $listNonPartyMembers,
             ]
         );
     }

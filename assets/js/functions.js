@@ -467,7 +467,10 @@ $(function () {
 
 $(function () {
     const $fieldsets = $('.monster-fieldset');
-    let current = 0;
+    let current = $fieldsets.index($fieldsets.filter('.active'));
+    if (current === 1) {
+        current = 0;
+    }
 
     function displayStep(index) {
 
@@ -493,5 +496,5 @@ $(function () {
     });
 
     // Initialisation
-    displayStep(0);
+    displayStep(current);
 });

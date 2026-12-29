@@ -1,4 +1,5 @@
 <?php
+
 namespace src\Service\Reader;
 
 use src\Collection\Collection;
@@ -27,9 +28,12 @@ final class WeaponReader
     /**
      * @return Collection<Weapon>
      */
-    public function allWeapons(): Collection
+    public function allWeapons(?WeaponCriteria $criteria = null): Collection
     {
-        return $this->weaponRepository->findAllWithRelations(new WeaponCriteria());
+        if (null === $criteria) {
+            $criteria = new WeaponCriteria();
+        }
+        return $this->weaponRepository->findAllWithRelations($criteria);
     }
 
     public function getPreviousAndNext(Weapon $weapon): array
@@ -45,7 +49,7 @@ final class WeaponReader
                 } else {
                     $criteria->nameGt = $weapon->name;
                 }
-                $criteria->orderBy = ['i.'.F::NAME => $order];
+                $criteria->orderBy = ['i.' . F::NAME => $order];
                 return $this->weaponRepository->findAllWithRelations($criteria);
             }
         );

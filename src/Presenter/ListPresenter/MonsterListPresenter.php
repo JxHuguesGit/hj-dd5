@@ -18,44 +18,44 @@ final class MonsterListPresenter
     public function present(iterable $monsters): Collection
     {
         $collection = new Collection();
-        foreach ($monsters as $this->monster) {
-            $collection->add($this->buildRow());
+        foreach ($monsters as $monster) {
+            $collection->add($this->buildRow($monster));
         }
         return $collection;
     }
 
-    private function buildRow(): MonsterRow
+    private function buildRow(Monster $monster): MonsterRow
     {
         return new MonsterRow(
-            id: $this->monster->id,
-            name: $this->displayName(),
-            ukTag: $this->monster->ukTag,
-            cr: $this->monsterFormatter->formatCR($this->monster->cr),
-            type: $this->formatType(),
-            ca: $this->monster->ca,
-            hp: $this->monster->hp,
-            reference: $this->monster->reference()->getLabel() ?? '-'
+            id: $monster->id,
+            name: $this->displayName($monster),
+            ukTag: $monster->ukTag,
+            cr: $this->monsterFormatter->formatCR($monster->cr),
+            type: $this->formatType($monster),
+            ca: $monster->ca,
+            hp: $monster->hp,
+            reference: $monster->reference()->getLabel() ?? '-',
+            sourceCode: $monster->sourceCode
         );
     }
 
-    public function displayName(): string
+    public function displayName(Monster $monster): string
     {
-        $name = $this->monster->isComplete() && $this->monster->frName !== ''
-            ? $this->monster->frName
-            : $this->monster->name;
+        $name = $monster->isComplete() && $monster->frName !== ''
+            ? $monster->frName
+            : $monster->name;
 
         return $this->monsterFormatter->formatNameWithFlags(
             $name,
-            $this->monster->isComplete(),
-            $this->monster->ukTag,
-            $this->monster->frTag
+            $monster->isComplete(),
+            $monster->frTag
         );
     }
 
-    private function formatType(): string
+    private function formatType(Monster $monster): string
     {
-        $typeName = $this->monster->type()->getName();
-        $subTypeName = $this->monster->subType()->getName();
+        $typeName = $monster->type()->getName();
+        $subTypeName = $monster->subType()->getName();
 
         return $subTypeName
             ? sprintf('%s (%s)', $typeName, $subTypeName)

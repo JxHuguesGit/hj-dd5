@@ -6,6 +6,7 @@ use src\Controller\Compendium\MonsterCompendiumHandler;
 use src\Factory\ReaderFactory;
 use src\Factory\ServiceFactory;
 use src\Factory\WriterFactory;
+use src\Presenter\GridBuilder\MonsterGridBuilder;
 use src\Presenter\ListPresenter\MonsterListPresenter;
 use src\Presenter\Modal\MonsterFilterModalPresenter;
 use src\Presenter\TableBuilder\MonsterTableBuilder;
@@ -30,7 +31,7 @@ class MonsterCompendiumFactory extends AbstractCompendiumFactory
                     $this->readerFactory
                 ),
             ),
-            $this->page(new MonsterTableBuilder()),
+            $this->grid(new MonsterGridBuilder()),
             new ToastBuilder($this->renderer),
             $this->renderer,
             $this->readerFactory,

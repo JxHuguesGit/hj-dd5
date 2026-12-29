@@ -1,4 +1,5 @@
 <?php
+
 namespace src\Repository;
 
 use src\Collection\Collection;
@@ -43,21 +44,21 @@ class WeaponRepository extends Repository implements WeaponRepositoryInterface
     public function findAllWithRelations(WeaponCriteria $criteria): Collection
     {
         $baseQuery = "
-            SELECT a.".F::ID.", ".F::WPNCATID.", ".F::WPNRANGEID."
-                , i.".F::NAME." AS ".F::NAME.", i.".F::SLUG." AS ".F::SLUG."
-                , ".F::WEIGHT.", ".F::GOLDPRICE.", ".F::TYPE."
-                , c.".F::SLUG." AS ".F::CATEGORYSLUG.", c.".F::NAME." AS ".F::CATEGORYNAME."
-                , p.".F::NAME." AS ".F::MASTERYNAME.", p.".F::POSTID." AS ".F::MASTERYPOSTID."
-                , ".F::DICECOUNT.", ".F::DICEFACES."
-                , td.".F::NAME." AS ".F::TYPDMGNAME."
-                , r.".F::SLUG." AS ".F::RANGESLUG.", r.".F::NAME." AS ".F::RANGENAME."
-            FROM " . Table::WEAPON . " a ".
+            SELECT a." . F::ID . ", " . F::WPNCATID . ", " . F::WPNRANGEID . "
+                , i." . F::NAME . " AS " . F::NAME . ", i." . F::SLUG . " AS " . F::SLUG . "
+                , " . F::WEIGHT . ", " . F::GOLDPRICE . ", " . F::TYPE . "
+                , c." . F::SLUG . " AS " . F::CATEGORYSLUG . ", c." . F::NAME . " AS " . F::CATEGORYNAME . "
+                , p." . F::NAME . " AS " . F::MASTERYNAME . ", p." . F::POSTID . " AS " . F::MASTERYPOSTID . "
+                , " . F::DICECOUNT . ", " . F::DICEFACES . "
+                , td." . F::NAME . " AS " . F::TYPDMGNAME . "
+                , r." . F::SLUG . " AS " . F::RANGESLUG . ", r." . F::NAME . " AS " . F::RANGENAME . "
+            FROM " . Table::WEAPON . " a " .
             self::INNERJOIN . Table::ITEM . " i ON i.id = a.id " .
-            self::INNERJOIN . Table::WPNCATEGORY . " c ON c.id = a.".F::WPNCATID." " .
-            self::INNERJOIN . Table::MSTPROFCY . " p ON p.id = a.".F::MSTPROFID." " .
-            self::INNERJOIN . Table::DMGDIE . " d ON d.id = a.".F::DMGDIEID." " .
-            self::INNERJOIN . Table::DAMAGETYPE . " td ON td.id = a.".F::TYPEDMGID." " .
-            self::INNERJOIN . Table::WPNRANGE . " r ON r.id = a.".F::WPNRANGEID."
+            self::INNERJOIN . Table::WPNCATEGORY . " c ON c.id = a." . F::WPNCATID . " " .
+            self::INNERJOIN . Table::MSTPROFCY . " p ON p.id = a." . F::MSTPROFID . " " .
+            self::INNERJOIN . Table::DMGDIE . " d ON d.id = a." . F::DMGDIEID . " " .
+            self::INNERJOIN . Table::DAMAGETYPE . " td ON td.id = a." . F::TYPEDMGID . " " .
+            self::INNERJOIN . Table::WPNRANGE . " r ON r.id = a." . F::WPNRANGEID . "
         ";
 
         $queryBuilder = new QueryBuilder();

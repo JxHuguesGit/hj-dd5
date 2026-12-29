@@ -13,6 +13,7 @@ use src\Presenter\ToastBuilder;
 use src\Query\QueryBuilder;
 use src\Query\QueryExecutor;
 use src\Renderer\TemplateRenderer;
+use src\Service\Formatter\MonsterFormatter;
 use src\Service\Formatter\ShortcodeFormatter;
 use src\Utils\Session;
 
@@ -85,6 +86,7 @@ class Ajax
         $service       = new ServiceFactory($reader, $writer, $renderer);
         $toastBuilder  = new ToastBuilder($renderer);
         $presenter     = new PresenterFactory($renderer, $reader, $service, $toastBuilder);
+        $monsterFormatter   = new MonsterFormatter($reader);
         $shortCodeFormatter = new ShortcodeFormatter($service->wordPress());
 
         return new AjaxRouter(
@@ -94,6 +96,7 @@ class Ajax
                 $writer,
                 $renderer,
                 $presenter,
+                $monsterFormatter,
                 $shortCodeFormatter,
                 $toastBuilder,
             )

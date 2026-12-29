@@ -29,7 +29,6 @@ class MonsterFormatter
     public function formatNameWithFlags(
         string $name,
         bool $isComplete,
-        string $ukTag,
         string $frTag
     ): string {
         $html = $name;
@@ -78,6 +77,28 @@ class MonsterFormatter
             0.5     => '1/2',
             default => (string) $cr,
         };
+    }
+
+    public function getBmFromCr(float | int $cr): int
+    {
+        if ($cr <= 4) {
+            $fp = 2;
+        } elseif ($cr <= 8) {
+            $fp = 3;
+        } elseif ($cr <= 12) {
+            $fp = 4;
+        } elseif ($cr <= 16) {
+            $fp = 5;
+        } elseif ($cr <= 20) {
+            $fp = 6;
+        } elseif ($cr <= 24) {
+            $fp = 7;
+        } elseif ($cr <= 28) {
+            $fp = 8;
+        } else {
+            $fp = 9;
+        }
+        return $fp;
     }
 
     public function formatTypeAndAlignement(Monster $monster): string

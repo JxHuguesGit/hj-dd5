@@ -101,7 +101,7 @@
         <div role="dialog" aria-modal="true" aria-label="Fiche de monstre" class="panel-show-monster overlay d-none" tabindex="-1">
         </div>
 
-        <div id="diceRollerModal" role="dialog" aria-modal="true" aria-label="Dice roller" class="panel-show-rolls overlay" tabindex="-1">
+        <div id="diceRollerModal" role="dialog" aria-modal="true" aria-label="Dice roller" class="d-none panel-show-rolls overlay" tabindex="-1">
             <div class="panel">
                 <div class="panel-header">
                     <h3>

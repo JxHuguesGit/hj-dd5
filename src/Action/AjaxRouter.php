@@ -60,6 +60,7 @@ class AjaxRouter
         'updateMapTokens'                   => UpdateMapTokensAction::class,
         'refreshPlayerView'                 => ITRefreshPlayerView::class,
         'addInitChar'                       => DealWithInitTracker::class,
+        'loadInitChar'                      => DealWithInitTracker::class,
         'addInitCharToCombat'               => DealWithInitTracker::class,
         'rmvInitCharToCombat'               => DealWithInitTracker::class,
         'addMonsterToCombat'                => DealWithInitTracker::class,

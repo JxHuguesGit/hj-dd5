@@ -20,7 +20,7 @@ class MonsterClassificationFormBuilder
         private ReaderFactory $readerFactory
     ) {}
 
-    public function addFields(FieldsetField $fieldset, Monster $monster)
+    public function addFields(FieldsetField $fieldset, Monster $monster): void
     {
         ////////////////////////////////////////////////////////////////////////
         // Construction de la liste des Tailles

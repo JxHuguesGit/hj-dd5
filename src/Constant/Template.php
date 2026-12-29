@@ -100,6 +100,7 @@ final class Template
     public const HOME_PAGE           = self::PUBLIC_PATH . 'home.tpl';
     public const DETAIL_PAGE         = self::PUBLIC_PATH . 'detail.tpl';
     public const CATEGORY_PAGE       = self::PUBLIC_PATH . 'category.tpl';
+    public const GRID_PAGE           = self::PUBLIC_PATH . 'grid.tpl';
 
     public const WIP_PAGE            = self::PUBLIC_PATH . 'wip.tpl';
     public const NOT_FOUND           = self::PUBLIC_PATH . 'wip.tpl';

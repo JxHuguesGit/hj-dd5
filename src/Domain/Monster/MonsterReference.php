@@ -1,4 +1,5 @@
 <?php
+
 namespace src\Domain\Monster;
 
 use src\Constant\Field as F;
@@ -18,7 +19,7 @@ final class MonsterReference
     public function getEntity(): ?Reference
     {
         return new Reference([
-            F::NAME => $this->monster->getField(F::REFNAME) ?? ''
+            F::NAME => $this->monster->getField(F::SOURCENAME) ?? ''
         ]);
     }
 

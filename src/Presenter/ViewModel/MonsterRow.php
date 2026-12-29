@@ -12,6 +12,7 @@ final class MonsterRow
         public string $type,
         public string $ca,
         public string $hp,
-        public string $reference
+        public string $reference,
+        public string $sourceCode
     ) {}
 }

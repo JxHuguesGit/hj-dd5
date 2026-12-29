@@ -61,6 +61,8 @@ final class Monster extends Entity
         F::SSTYPMSTNAME,
 
         F::REFNAME,
+        F::SOURCENAME,
+        F::SOURCECODE,
 
         F::ALIGNNAME,
     ];
@@ -99,6 +101,8 @@ final class Monster extends Entity
         F::SSTYPMSTNAME => FieldType::STRINGNULLABLE,
 
         F::REFNAME      => FieldType::STRINGNULLABLE,
+        F::SOURCENAME   => FieldType::STRINGNULLABLE,
+        F::SOURCECODE   => FieldType::STRINGNULLABLE,
 
         F::ALIGNNAME    => FieldType::STRINGNULLABLE,
     ];
@@ -156,6 +160,7 @@ final class Monster extends Entity
     private ?Collection $reactions         = null;
     private ?Collection $legendaryActions  = null;
     private ?Collection $skills            = null;
+    private ?Collection $visions           = null;
     private ?Collection $langages          = null;
     private ?Collection $conditions        = null;
     private ?Collection $resistances       = null;
@@ -298,6 +303,11 @@ final class Monster extends Entity
     public function skills(): Collection
     {
         return $this->loadCollection('skills', 'getSkills');
+    }
+
+    public function visions(): Collection
+    {
+        return $this->loadCollection('visions', 'getVisions');
     }
 
     public function languages(): Collection

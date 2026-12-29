@@ -1,4 +1,5 @@
 <?php
+
 namespace src\Presenter\FormBuilder;
 
 use src\Constant\Constant as C;
@@ -15,6 +16,7 @@ class NumberField extends FormField
             C::VALUE => $this->value,
             C::CSSCLASS => 'form-control',
             'step' => $this->params['step'] ?? 1,
+            C::STYLE => $this->params[C::STYLE] ?? ''
         ];
         if ($this->readonly) {
             $attrs['readonly'] = 'readonly';

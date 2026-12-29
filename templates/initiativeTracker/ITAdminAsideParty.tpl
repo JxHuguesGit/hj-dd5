@@ -12,6 +12,7 @@
 <div class="aside-content">
     <h2>Personnages</h2>
     <button type="button" class="primary" data-action="show-add-modal">Ajouter un Personnage</button>
+    <button type="button" class="primary" data-action="show-load-modal">Charger un Personnage</button>
     <button type="button" class="secondary %1$s" data-action="show-lvlup-modal">Monter de niveau</button>
     <div class="character-list">
         <div class="empty %2$s">Aucun personnage pour le moment</div>
@@ -82,6 +83,26 @@
                 <button type="submit" class="button action">
                     <i class="fa-solid fa-plus" aria-hidden="true"></i>
                     Ajouter un Personnage
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Popup de chargement d'un personnage -->
+<div role="dialog" aria-modal="true" aria-label="Charger un Personnage"
+    class="overlay d-none" tabindex="-1" data-target="load-modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 class="modal-title"><i class="fa-solid fa-plus" aria-hidden="true"></i> Charger un Personnage</h3>
+            <button class="modal-close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <div class="modal-body">
+            <form class="modal-section" id="load-character">
+                <select name="itCharId" class="select">%4$s</select>
+                <button type="submit" class="button action">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                    Charger un Personnage
                 </button>
             </form>
         </div>

@@ -90,10 +90,12 @@ final class InitiativeTrackerService
         if ($isPlayer) {
             $heroicInspi = $member->heroicInspirationAvailable ? C::ACTIVE : '';
             $lair = B::DNONE;
+            $memberId = $member->id;
         } else {
             $heroicInspi = B::DNONE;
             // TODO
             $lair = '';
+            $memberId = $member->monsterId;
         }
 
         return $this->renderer->render(
@@ -109,7 +111,7 @@ final class InitiativeTrackerService
                 // Notes : tout le monde j'imagine, en valeur si une information est stockée. Mais pas encore géré
                 B::DNONE,
                 $isPlayer ? B::DNONE : '',
-                $member->id,
+                $memberId,
             ]
         );
     }
@@ -128,11 +130,15 @@ final class InitiativeTrackerService
         return $this->buildIdContentPanel($members, $initiativeTracker);
     }
 
-    public function buildITPartyAside(Collection $partyMembers): string
+    public function buildITPartyAside(Collection $partyMembers, Collection $nonPartyMembers): string
     {
         $listPartyMembers = '';
         foreach ($partyMembers as $partyMember) {
             $listPartyMembers .= $this->service->buildAsidePartyMember($partyMember);
+        }
+        $listNonPartyMembers = '';
+        foreach ($nonPartyMembers as $nonPartyMember) {
+            $listNonPartyMembers .= $this->service->buildOptionNonPartyMember($nonPartyMember);
         }
 
         return $this->renderer->render(
@@ -144,6 +150,8 @@ final class InitiativeTrackerService
                 $partyMembers->isEmpty() ? '' : B::DNONE,
                 // On affiche la liste des personnages listés
                 $listPartyMembers,
+                // On affiche la liste des personnages en base pour la modale de chargement
+                $listNonPartyMembers,
             ]
         );
     }

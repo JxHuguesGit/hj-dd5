@@ -1,4 +1,5 @@
 <?php
+
 namespace src\Service\Domain;
 
 use src\Collection\Collection;
@@ -11,11 +12,13 @@ use src\Repository\MonsterConditionRepository;
 use src\Repository\MonsterLanguageRepository;
 use src\Repository\MonsterResistanceRepository;
 use src\Repository\MonsterSkillRepository;
+use src\Repository\MonsterVisionTypeRepository;
 use src\Service\Reader\MonsterAbilityReader;
 use src\Service\Reader\MonsterConditionReader;
 use src\Service\Reader\MonsterLanguageReader;
 use src\Service\Reader\MonsterResistanceReader;
 use src\Service\Reader\MonsterSkillReader;
+use src\Service\Reader\MonsterVisionTypeReader;
 
 class MonsterAbilitiesService
 {
@@ -74,6 +77,17 @@ class MonsterAbilitiesService
             )
         );
         return $reader->monsterSkillsByMonster($this->monsterId);
+    }
+
+    public function getVisions(): Collection
+    {
+        $reader = new MonsterVisionTypeReader(
+            new MonsterVisionTypeRepository(
+                new QueryBuilder(),
+                new QueryExecutor()
+            )
+        );
+        return $reader->monsterVisionTypesByMonsterId($this->monsterId);
     }
 
     public function getLanguages(): Collection

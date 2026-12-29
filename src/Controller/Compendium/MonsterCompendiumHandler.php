@@ -5,12 +5,13 @@ namespace src\Controller\Compendium;
 use src\Collection\Collection;
 use src\Constant\Constant as C;
 use src\Constant\Field as F;
+use src\Domain\Criteria\MonsterCriteria;
 use src\Domain\Entity\MonsterSpeedType;
 use src\Domain\Monster\Monster;
 use src\Factory\ReaderFactory;
 use src\Factory\WriterFactory;
 use src\Page\PageForm;
-use src\Page\PageList;
+use src\Page\PageGrid;
 use src\Presenter\FormBuilder\MonsterFormBuilder\MonsterFormBuilder;
 use src\Presenter\ListPresenter\MonsterListPresenter;
 use src\Presenter\ToastBuilder;
@@ -25,7 +26,7 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
 
     public function __construct(
         private MonsterListPresenter $presenter,
-        private PageList $page,
+        private PageGrid $page,
         private ToastBuilder $toastBuilder,
         private TemplateRenderer $templateRenderer,
         private ReaderFactory $readerFactory,
@@ -46,7 +47,7 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
         return match (true) {
             $action === C::EDIT && $slug !== '' => $this->renderEdit($monster),
             $action === C::NEW                  => $this->renderEdit($monster),
-            default                             => $this->renderList(),
+            default                             => $this->renderGrid(),
         };
     }
 
@@ -55,7 +56,7 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
         return match ($action) {
             C::EDIT => $this->handleEditSubmit($monster),
             //C::NEW  => $this->handleNewSubmit($monster),
-            default => $this->renderList(),
+            default => $this->renderGrid(),
         };
     }
 
@@ -103,6 +104,8 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
 
         $this->initExtra($monster, $hasChanged);
         $this->initSpeed($monster, $hasChanged);
+        $this->initSkill($monster, $hasChanged);
+        $this->initLanguage($monster, $hasChanged);
     }
 
     private function initExtra(Monster &$monster, bool &$hasChanged): void
@@ -158,6 +161,18 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
         if ($this->speedChanged) {
             $monster->setSpeedTypeEntities($newMonsterTypeSpeeds);
         }
+    }
+
+    private function initSkill(Monster &$monster, bool &$hasChanged): void
+    {
+        $jointMonsterSkill = Session::fromPost('jointMonsterSkill');
+        var_dump($jointMonsterSkill);
+    }
+
+    private function initLanguage(Monster &$monster, bool &$hasChanged): void
+    {
+        $jointMonsterLanguage = Session::fromPost('jointMonsterLanguage');
+        var_dump($jointMonsterLanguage);
     }
 
     private function controlSpeed(Monster $monster): bool
@@ -238,9 +253,11 @@ class MonsterCompendiumHandler implements CompendiumHandlerInterface
         return $page->renderAdmin('', $monster);
     }
 
-    protected function renderList(): string
+    protected function renderGrid(): string
     {
-        $monsters       = $this->readerFactory->monster()->allMonsters();
+        $criteria = new MonsterCriteria();
+        $criteria->limit = 12;
+        $monsters       = $this->readerFactory->monster()->allMonsters($criteria);
         $presentContent = $this->presenter->present($monsters);
         return $this->page->renderAdmin('', $presentContent, $this->toastContent);
     }

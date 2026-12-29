@@ -1,4 +1,5 @@
 <?php
+
 namespace src\Domain\Entity;
 
 use src\Constant\Field as F;

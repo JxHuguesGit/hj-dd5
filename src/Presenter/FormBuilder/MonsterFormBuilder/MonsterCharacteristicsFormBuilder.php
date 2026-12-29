@@ -1,4 +1,5 @@
 <?php
+
 namespace src\Presenter\FormBuilder\MonsterFormBuilder;
 
 use src\Constant\Bootstrap as B;
@@ -15,7 +16,7 @@ class MonsterCharacteristicsFormBuilder
         private ReaderFactory $readerFactory
     ) {}
 
-    public function addFields(FieldsetField $fieldset, Monster $monster)
+    public function addFields(FieldsetField $fieldset, Monster $monster): void
     {
         $attributes = [C::OUTERDIVCLASS => B::COL_MD_2 . ' ' . B::MB3];
 

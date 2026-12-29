@@ -1,0 +1,69 @@
+@use "../base/variables" as *;
+@use "cards" as *;
+
+.grid-filter {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1.25rem;
+
+    .ajaxAction {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        padding: .45rem .85rem;
+        border: 1px solid $color-text-on-dark;
+        border-radius: .5rem;
+        background: $color-surface;
+        color: $color-text-muted;
+        font-size: .9rem;
+        cursor: pointer;
+        transition:
+            border-color 0.15s ease,
+            background-color 0.15s ease,
+            color 0.15s ease,
+            box-shadow 0.15s ease;
+
+        i {
+            font-size: .85rem;
+        }
+
+        &:hover {
+            border-color: $color-border-hover;
+            background: $color-surface-subtle;
+            color: $color-primary;
+            box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .06);
+        }
+    }
+}
+
+.grid-load-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+
+    i {
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 1px solid $color-text-on-dark;
+        border-radius: 50%;
+        background: $color-surface;
+        color: $color-text-muted;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition:
+            border-color 0.15s ease,
+            background-color 0.15s ease,
+            color 0.15s ease,
+            box-shadow 0.15s ease;
+        &:hover {
+            border-color: $color-border-hover;
+            background: $color-surface-subtle;
+            color: $color-primary;
+            box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .08);
+        }
+    }
+}

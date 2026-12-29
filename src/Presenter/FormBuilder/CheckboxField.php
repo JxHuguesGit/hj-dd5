@@ -32,7 +32,13 @@ class CheckboxField extends FormField
             [C::CSSCLASS => 'w-100 py-0', 'for' => $this->getId()]
         );
         $strCheck = '<i class="fa-regular fa-circle"></i><i class="fa-solid fa-circle-check"></i>';
-        $innerDiv = Html::getDiv($strBalise . $strLabel . $strCheck, [C::CSSCLASS => 'form-floating checkbox h-100']);
+        $innerDiv = Html::getDiv(
+            $strBalise . $strLabel . $strCheck,
+            [
+                C::CSSCLASS => 'form-floating checkbox',
+                C::STYLE    => 'height: 58px;'
+            ]
+        );
         return Html::getDiv(
             $innerDiv,
             [C::CSSCLASS => ($this->params[C::OUTERDIVCLASS] ?? B::COL_12)]

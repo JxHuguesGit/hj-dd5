@@ -16,10 +16,11 @@ use src\Utils\UrlGenerator;
 class MonsterFormBuilder extends AbstractFormBuilder implements FormBuilderInterface
 {
     private array $sections = [
-        MonsterIdentityFormBuilder::class => 'Identité',
-        MonsterCombatFormBuilder::class => 'Combat',
-        MonsterClassificationFormBuilder::class => 'Classification',
-        MonsterCharacteristicsFormBuilder::class => 'Caractéristiques',
+        MonsterIdentityFormBuilder::class => [C::LABEL => 'Identité', C::ACTIVE => false],
+        MonsterCombatFormBuilder::class => [C::LABEL => 'Combat', C::ACTIVE => false],
+        MonsterClassificationFormBuilder::class => [C::LABEL => 'Classification', C::ACTIVE => false],
+        MonsterCharacteristicsFormBuilder::class => [C::LABEL => 'Caractéristiques', C::ACTIVE => false],
+        MonsterSkillsFormBuilder::class => [C::LABEL => 'Compétences', C::ACTIVE => true],
     ];
 
     public function __construct(
@@ -38,19 +39,15 @@ class MonsterFormBuilder extends AbstractFormBuilder implements FormBuilderInter
         $params['cancelUrl'] = UrlGenerator::admin(C::ONG_COMPENDIUM, C::MONSTERS);
         $form = $this->createForm($params);
 
-        $cpt = 1;
-        foreach ($this->sections as $sectionClass => $title) {
+        foreach ($this->sections as $sectionClass => $data) {
             $fieldset = new FieldsetField(
-                $title,
+                $data[C::LABEL],
                 false,
-                [
-                    C::CSSCLASS => 'monster-fieldset row mb-4 ' . B::MT5 . ' ' . ($cpt == 1 ? 'active' : '')
-                ]
+                [C::CSSCLASS => 'monster-fieldset row mb-4 ' . B::MT5 . ($data[C::ACTIVE] ? ' ' . C::ACTIVE : '')]
             );
             $section = new $sectionClass($this->readerFactory);
             $section->addFields($fieldset, $entity);
             $form->addField($fieldset);
-            $cpt++;
         }
 
         return $form;

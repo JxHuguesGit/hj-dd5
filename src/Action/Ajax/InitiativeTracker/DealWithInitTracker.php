@@ -26,6 +26,12 @@ final class DealWithInitTracker
                 $this->writerFactory->initTrackCharacter(),
                 $this->serviceFactory->initTrackCharacter()
             ))->execute(),
+            'loadInitChar' => (new ITLoadCharacter(
+                $this->readerFactory->initiativeTracker(),
+                $this->readerFactory->initTrackCharacter(),
+                $this->writerFactory->initTrackCharacter(),
+                $this->serviceFactory->initTrackCharacter()
+            ))->execute(),
             'addInitCharToCombat' => (new ITAddCharacterToCombat(
                 $this->readerFactory->initiativeTracker(),
                 $this->readerFactory->initTrackCharacter(),

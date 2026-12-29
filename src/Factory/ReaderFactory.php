@@ -1,4 +1,5 @@
 <?php
+
 namespace src\Factory;
 
 use src\Constant\Constant as C;
@@ -52,6 +53,7 @@ final class ReaderFactory
         C::SPECIES               => [C::READER => 'SpecieReader',               C::REPO => C::SPECIES],
         C::SPECIE_POWER          => [C::READER => 'SpeciePowerReader',          C::REPO => C::SPECIE_POWER],
         C::SPEED_TYPE            => [C::READER => 'SpeedTypeReader',            C::REPO => C::SPEED_TYPE],
+        C::VISION_TYPE           => [C::READER => 'VisionTypeReader',           C::REPO => C::VISION_TYPE],
 
         C::SPELL                 => [C::READER => 'SpellReader',                C::REPO => C::SPELL],
         C::SPELLSCHOOL           => [C::READER => 'SpellSchoolReader',          C::REPO => C::SPELLSCHOOL],

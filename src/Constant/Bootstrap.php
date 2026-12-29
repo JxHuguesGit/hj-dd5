@@ -58,6 +58,7 @@ class Bootstrap
     public const NAVIGATION   = 'navigation';
 
     public const FLOAT_START = 'float-' . self::START;
+    public const FLOAT_END   = 'float-' . self::END;
 
     public const DATA_CARD        = self::DATA . L::DASH . self::CARD;
     public const DATA_GRID        = self::DATA . L::DASH . self::GRID;
@@ -89,6 +90,7 @@ class Bootstrap
     public const FEAT_GROUP_TITLE = self::FEAT . L::DASH . self::GROUP . L::DASH . self::TITLE;
     public const FEAT_PREREQUIS = 'feat-prerequisite';
     public const GLOSSAIRE_CARD = 'glossaire' . L::DASH . self::CARD;
+    public const MONSTER_CARD   = 'monster' . L::DASH . self::CARD;
     public const SKILL_DETAIL   = self::SKILL . L::DASH . self::DETAIL;
     public const SKILL_ABILITY = self::SKILL . '-ability';
     public const SKILL_SUBSKILLS = self::SKILL . L::DASH . self::SUBSKILLS;

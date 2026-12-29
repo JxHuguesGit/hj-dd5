@@ -13,6 +13,7 @@ use src\Domain\Entity\ITCharacter;
 use src\Renderer\TemplateRenderer;
 use src\Service\Reader\InitTrackCharacterReader;
 use src\Service\Writer\InitTrackCharacterWriter;
+use src\Utils\Html;
 
 final class InitTrackCharacterService
 {
@@ -150,6 +151,14 @@ final class InitTrackCharacterService
                 $partyMember->id,
                 $partyMember->active == 1 ? '' : 'benched',
             ]
+        );
+    }
+
+    public function buildOptionNonPartyMember(ITCharacter $nonPartyMember): string
+    {
+        return Html::getOption(
+            $nonPartyMember->name,
+            [C::VALUE => $nonPartyMember->id]
         );
     }
 

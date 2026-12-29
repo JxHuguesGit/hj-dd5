@@ -2,6 +2,7 @@ export function initAsideParty() {
     const baseUrl = globalThis.location.origin;
     const ajaxUrl = baseUrl + '/wp-admin/admin-ajax.php';
     const $overlayAddModal = $('.overlay[data-target="add-modal"]');
+    const $overlayLoadModal = $('.overlay[data-target="load-modal"]');
     const $overlayLvlUpModal = $('.overlay[data-target="lvlUp-modal"]');
     const initTrackerId = $('.session .value').text().trim();
 
@@ -55,6 +56,55 @@ export function initAsideParty() {
             data: {
                 action: "dealWithAjax",
                 ajaxAction: 'addInitChar',
+                character: data
+            },
+            success: function (response) {
+                if (!response.success) {
+                    console.error(response.data);
+                    return;
+                }
+                $('.character-list > .edit-section').before(response.data.asideCard);
+            },
+            error: function (xhr, status, error) {
+                console.error("Erreur Ajax :", error);
+            }
+        });
+    });
+    //////////////////////////////////////////////
+
+    //////////////////////////////////////////////
+    // Action sur le bouton ajouter un personnage
+    //////////////////////////////////////////////
+    // On affiche la modale
+    $('.primary[data-action="show-load-modal"]').on('click', function () {
+        $overlayLoadModal.removeClass('d-none');
+        // Focus sur le premier champ
+        $overlayLoadModal.find('.input').trigger('focus');
+    });
+    // Fermer via le bouton X
+    $('[data-target="load-modal"] .modal-close').on('click', function () {
+        $overlayLoadModal.addClass('d-none');
+    });
+    // On soumet la modale
+    $(document).on("submit", "#load-character", function (e) {
+        e.preventDefault();
+
+        const baseUrl = globalThis.location.origin;
+        const ajaxUrl = baseUrl + '/wp-admin/admin-ajax.php';
+        const $form = $(this);
+        const data = {
+            id: $form.find('[name="itCharId"]').val().trim(),
+            characterType: 'player',
+            initiativeTrackerId: initTrackerId
+        };
+
+        $.ajax({
+            url: ajaxUrl,
+            method: "POST",
+            dataType: "json",
+            data: {
+                action: "dealWithAjax",
+                ajaxAction: 'loadInitChar',
                 character: data
             },
             success: function (response) {

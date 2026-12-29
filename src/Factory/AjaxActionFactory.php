@@ -1,8 +1,10 @@
 <?php
+
 namespace src\Factory;
 
 use src\Presenter\ToastBuilder;
 use src\Renderer\TemplateRenderer;
+use src\Service\Formatter\MonsterFormatter;
 use src\Service\Formatter\ShortcodeFormatter;
 
 final class AjaxActionFactory
@@ -13,6 +15,7 @@ final class AjaxActionFactory
         private WriterFactory $writerFactory,
         private TemplateRenderer $renderer,
         private PresenterFactory $presenterFactory,
+        private MonsterFormatter $monsterFormatter,
         private ShortcodeFormatter $shortCodeFormatter,
         private ToastBuilder $toastBuilder
     ) {}
@@ -57,6 +60,7 @@ final class AjaxActionFactory
             WriterFactory::class => $this->writerFactory,
             TemplateRenderer::class => $this->renderer,
             PresenterFactory::class => $this->presenterFactory,
+            MonsterFormatter::class => $this->monsterFormatter,
             ShortcodeFormatter::class => $this->shortCodeFormatter,
             ToastBuilder::class => $this->toastBuilder,
 

@@ -14,6 +14,20 @@ input.input {
     box-shadow: 0 0 0 2px oklch(0.769 0.188 70.08 / 0.3);
 }
 
+select.select {
+    padding: 4px 8px;
+
+    color: $color-text-app;
+    background: $color-bg-header;
+
+    border: 1px solid oklch(0.446 0.03 256.802);
+    border-radius: 4px;
+
+    font-size: 14px;
+    line-height: 20px;
+    box-shadow: 0 0 0 2px oklch(0.769 0.188 70.08 / 0.3);
+}
+
 .field {
     flex: 1;
     display: flex;
